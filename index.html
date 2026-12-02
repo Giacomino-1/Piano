@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Piano">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="color-scheme" content="light dark">
+<title>Piano</title>
+<style>
+:root{
+  --bg:#f2f2f7; --card:#ffffff; --ink:#111113; --muted:#8a8a8e; --line:rgba(60,60,67,.16);
+  --fill:rgba(118,118,128,.12); --seg-on:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.04);
+  --blue:#007aff; --green:#34c759; --orange:#ff9500; --red:#ff3b30; --purple:#af52de; --teal:#32ade6; --gray:#8e8e93;
+  --nav-bg:rgba(249,249,251,.82);
+}
+:root[data-theme="dark"]{
+  --bg:#0c0d10; --card:#1c1c1f; --ink:#f5f5f7; --muted:#98989f; --line:rgba(120,120,128,.32);
+  --fill:rgba(118,118,128,.24); --seg-on:#636366; --shadow:none;
+  --blue:#0a84ff; --green:#30d158; --orange:#ff9f0a; --red:#ff453a; --purple:#bf5af2; --teal:#64d2ff; --gray:#98989f;
+  --nav-bg:rgba(24,24,27,.82);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c0d10; --card:#1c1c1f; --ink:#f5f5f7; --muted:#98989f; --line:rgba(120,120,128,.32);
+    --fill:rgba(118,118,128,.24); --seg-on:#636366; --shadow:none;
+    --blue:#0a84ff; --green:#30d158; --orange:#ff9f0a; --red:#ff453a; --purple:#bf5af2; --teal:#64d2ff; --gray:#98989f;
+    --nav-bg:rgba(24,24,27,.82);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.3;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.shell{display:grid;grid-template-columns:92px 1fr;min-height:100vh;min-height:100dvh}
+.rail{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:calc(env(safe-area-inset-top) + 22px) 8px 16px;border-right:1px solid var(--line);background:var(--nav-bg);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.navb{width:76px;border:0;background:none;border-radius:14px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;
+  color:var(--muted);font-size:11px;font-weight:500;cursor:pointer}
+.navb.on{color:var(--blue);background:var(--fill)}
+.main{min-width:0;padding:calc(env(safe-area-inset-top) + 24px) 28px 48px}
+.page{max-width:1040px;margin:0 auto}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+h1{font-size:34px;font-weight:700;letter-spacing:-.022em;margin:2px 0 0;line-height:1.1}
+.headtools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:var(--fill);border-radius:11px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:none;font-size:15px;font-weight:500;padding:8px 14px;border-radius:9px;min-height:38px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--seg-on);box-shadow:0 1px 3px rgba(0,0,0,.2);font-weight:600}
+.datepick{border:0;background:var(--fill);color:var(--ink);font:inherit;font-size:15px;border-radius:11px;padding:0 12px;min-height:44px}
+
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:20px}
+.sd{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:18px;padding:10px 2px 9px;text-align:center;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;min-height:92px}
+.sd .wd{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sd .n{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.sd .dots{display:flex;gap:3px;height:7px;align-items:center;margin-top:1px}
+.sd .dots i{width:6px;height:6px;border-radius:50%;display:block}
+.sd .tt{font-size:11px;color:var(--muted);min-height:14px;margin-top:2px}
+.sd.today .n{color:var(--blue)}
+.sd.on{background:var(--blue)}
+.sd.on .wd,.sd.on .n,.sd.on .tt{color:#fff}
+.sd.on .dots i{box-shadow:0 0 0 1.5px #fff}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:26px}
+.tile{background:var(--card);box-shadow:var(--shadow);border-radius:22px;padding:16px;display:flex;align-items:center;gap:14px;min-width:0}
+.tile .bub{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
+  color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.tile .lbl{font-size:13px;color:var(--muted);font-weight:500}
+.tile .val{font-size:20px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ring{flex:none}
+
+.cols{display:grid;grid-template-columns:1fr;gap:0 24px;align-items:start}
+@media (min-width:860px){.cols{grid-template-columns:1fr 1fr}}
+.sec{margin-bottom:24px}
+.sec-h{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 16px 8px}
+.group{background:var(--card);box-shadow:var(--shadow);border-radius:20px;overflow:hidden}
+.item{display:flex;align-items:center;gap:14px;padding:13px 16px;min-height:58px;position:relative}
+.item+.item::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+.item.col{flex-direction:column;align-items:stretch;gap:10px}
+.item.top{align-items:flex-start}
+.grow{flex:1;min-width:0}
+.ttl{font-size:17px;font-weight:600}
+.sm{font-size:14px;color:var(--muted)}
+.bub-s{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;
+  color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.item.fatto .ttl,.item.fatto .tx{opacity:.5}
+.item.fatto .ttl{text-decoration:line-through}
+.check{position:relative;display:inline-flex;width:30px;height:30px;flex:none}
+.check input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.check span{width:30px;height:30px;border-radius:50%;border:2px solid var(--muted);opacity:.7;display:flex;align-items:center;justify-content:center}
+.check span::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+.check input:checked+span{background:var(--green);border-color:var(--green);opacity:1}
+.check input:checked+span::after{opacity:1}
+.x{border:0;background:none;color:var(--muted);width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.x:active{background:var(--fill)}
+.lk{border:0;background:none;color:var(--blue);font-size:17px;font-weight:500;cursor:pointer;padding:0;text-align:left;min-height:34px}
+.pbtn{border:0;background:var(--blue);color:#fff;font-weight:600;border-radius:12px;padding:11px 20px;min-height:44px;cursor:pointer;font-size:16px}
+.gbtn{border:0;background:var(--fill);font-weight:500;border-radius:12px;padding:11px 20px;min-height:44px;cursor:pointer;font-size:16px}
+.in,select.in,textarea.in{width:100%;border:0;background:var(--fill);color:var(--ink);font:inherit;border-radius:11px;padding:11px 13px;min-height:44px}
+textarea.in{resize:none;display:block}
+textarea.bare{width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;padding:0;resize:none;display:block;outline:none;min-height:24px;line-height:1.35}
+textarea.bare::placeholder{color:var(--muted);opacity:.7}
+.mlabel{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:10px;justify-content:flex-end}
+.empty{padding:18px 16px;color:var(--muted);font-size:15px}
+details.tpl{background:var(--card);box-shadow:var(--shadow);border-radius:20px;overflow:hidden;margin-bottom:10px}
+details.tpl summary{list-style:none;cursor:pointer;padding:14px 16px;min-height:58px;display:flex;align-items:center;gap:12px}
+details.tpl summary::-webkit-details-marker{display:none}
+details.tpl summary .grow b{display:block;font-size:17px}
+details.tpl summary::after{content:"›";color:var(--muted);font-size:24px;transform:rotate(90deg);line-height:1}
+details.tpl[open] summary::after{transform:rotate(-90deg)}
+
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.wc{background:var(--card);box-shadow:var(--shadow);border-radius:22px;padding:16px;cursor:pointer;border:0;text-align:left;width:100%;display:block}
+.wc.on{outline:2px solid var(--blue)}
+.wc .dn{font-size:17px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.wl{display:flex;align-items:center;gap:8px;font-size:15px;margin:6px 0}
+.wl.d{opacity:.5;text-decoration:line-through}
+.wl svg{color:var(--c);flex:none}
+.wm{font-size:14px;color:var(--muted);margin:5px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:var(--ink);color:var(--bg);
+  padding:11px 18px;border-radius:14px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+
+@media (max-width:760px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;gap:0;
+    padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);border-right:0;border-top:1px solid var(--line);z-index:20}
+  .navb{flex:1;width:auto}
+  .main{padding:calc(env(safe-area-inset-top) + 16px) 16px 110px}
+  h1{font-size:28px}
+  .strip{gap:5px}
+  .sd{border-radius:14px;min-height:84px}
+  .sd .n{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="rail" id="rail"></nav>
+  <main class="main"><div class="page" id="app"></div></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='piano-giornaliero-v1';
+var THEME_KEY='piano-tema';
+var VERSION=2;
+function L(){return Array.prototype.join.call(arguments,'\n');}
+
+var MEALS=[['colazione','Colazione'],['spuntino','Spuntino'],['pranzo','Pranzo'],['pre','Pre-allenamento'],['durante',"Durante l'allenamento"],['merenda','Merenda / recupero'],['cena','Cena'],['prenanna','Pre-nanna']];
+var TIPI=['Nuoto','Bici','Corsa','Pesi','Brick','Mobilità','Altro'];
+
+/* Piano del nutrizionista (dott. Ballerini): sette giornate tipo, una per allenamento */
+var PIANO={
+  lun:{nome:'Palestra + corsa Z2',kcal:3150,tag:'Carico medio-alto',meals:{
+    colazione:L('Latte parzialmente scremato 250 ml','Fiocchi di avena 80 g','Banana 150 g','Mandorle 20 g','Miele 20 g'),
+    spuntino:L('Pane 80 g','Bresaola 50 g'),
+    pranzo:L('Pasta al pomodoro 130 g','Petto di pollo 120 g','Verdure 200 g','Olio EVO 15 g'),
+    pre:'Pane 50 g e marmellata 25 g',
+    durante:'40 g di carboidrati in soluzione (corsa)',
+    cena:L('Riso basmati 100 g','Salmone 150 g','Verdure 200 g','Olio EVO 15 g'),
+    prenanna:'Yogurt greco 150 g e noci 15 g'}},
+  mar:{nome:'Nuoto tecnico',kcal:2700,tag:'Carico contenuto',meals:{
+    colazione:L('Pane tostato 100 g','2 uova intere','Marmellata 25 g','Latte 200 ml'),
+    spuntino:L('Yogurt greco 170 g','Mela 150 g','Mandorle 20 g'),
+    pranzo:L('Riso 110 g','Tacchino 150 g','Verdure 200 g','Olio EVO 15 g'),
+    pre:'Banana 120 g',
+    durante:'30 g di carboidrati in soluzione (nuoto)',
+    cena:L('Patate 350 g','Merluzzo 180 g','Pane 60 g','Verdure 200 g','Olio EVO 20 g'),
+    prenanna:'Yogurt bianco 125 g e noci 20 g'}},
+  mer:{nome:'Palestra + ciclismo',kcal:3100,tag:'Doppia attività',meals:{
+    colazione:L('Latte 250 ml','Avena 80 g','Banana 120 g','Miele 20 g','Burro di arachidi 20 g'),
+    spuntino:L('Pane 80 g','Prosciutto crudo sgrassato 50 g'),
+    pranzo:L('Pasta 130 g','Tonno al naturale sgocciolato 100 g','Pomodorini','Olio EVO 20 g'),
+    pre:'Pane 60 g e marmellata 30 g',
+    durante:'60 g di carboidrati (ciclismo)',
+    cena:L('Riso 100 g','Manzo magro 150 g','Verdure 200 g','Olio EVO 15 g'),
+    prenanna:'Yogurt greco 170 g e mandorle 20 g'}},
+  gio:{nome:'Corsa fartlek 2+2',kcal:3200,tag:'Elevata intensità',meals:{
+    colazione:L('Pane tostato 120 g','Marmellata 40 g','Yogurt greco 170 g','Banana 150 g','Mandorle 20 g'),
+    pre:'Pane bianco 60 g e miele 25 g',
+    durante:'45 g di carboidrati (corsa)',
+    pranzo:L('Pranzo post-allenamento','Riso basmati 150 g','Pollo 150 g','Zucchine 200 g','Olio EVO 20 g','Frutta 150 g'),
+    merenda:L('Yogurt bianco 150 g','Cereali 50 g','Noci 20 g'),
+    cena:L('Pasta 100 g','Orata 180 g','Verdure 200 g','Olio EVO 20 g'),
+    prenanna:'Latte 200 ml'}},
+  ven:{nome:'Nuoto 90 minuti',kcal:3000,tag:'Endurance',meals:{
+    colazione:L('Latte 250 ml','Avena 80 g','Miele 20 g','Banana 120 g','Mandorle 15 g'),
+    pre:'Pane bianco 60 g e marmellata 30 g',
+    durante:'75 g di carboidrati in soluzione, distribuiti durante la seduta (nuoto)',
+    pranzo:L('Pranzo post-allenamento','Pasta 130 g','Tacchino 150 g','Verdure 200 g','Olio EVO 20 g'),
+    merenda:L('Yogurt greco 170 g','Frutta 150 g','Noci 20 g'),
+    cena:L('Patate 400 g','3 uova intere','Pane 70 g','Verdure 200 g','Olio EVO 15 g'),
+    prenanna:'Latte 200 ml'}},
+  sab:{nome:'Palestra + ciclismo 120′',kcal:3600,tag:'Carico massimo della settimana',meals:{
+    colazione:L('Pane tostato 120 g','Marmellata 40 g','Latte 250 ml','Yogurt greco 150 g','Banana 150 g'),
+    spuntino:L('Pane 80 g','Bresaola 50 g'),
+    pranzo:L('Pranzo pre-allenamento','Riso basmati 140 g','Pollo 120 g','Zucchine 100 g','Olio EVO 10 g'),
+    durante:'150 g di carboidrati complessivi: 2 borracce da 750 ml con 45 g ciascuna + 2 gel da 30 g (maltodestrine/fruttosio circa 1:0,8)',
+    merenda:L('Recupero immediato','Latte 250 ml','Banana 120 g','Miele 20 g'),
+    cena:L('Pasta 130 g','Salmone 180 g','Verdure 200 g','Olio EVO 20 g'),
+    prenanna:'Yogurt greco 150 g e noci 20 g'}},
+  dom:{nome:'Corsa ritmo medio',kcal:3250,tag:'Carico medio-alto',meals:{
+    colazione:L('Latte 250 ml','Pane tostato 120 g','Marmellata 40 g','2 uova intere'),
+    pre:'Banana 150 g e miele 20 g',
+    durante:'50 g di carboidrati (corsa)',
+    pranzo:L('Pasta 150 g','Manzo magro 150 g','Verdure 200 g','Olio EVO 20 g','Frutta 150 g'),
+    merenda:L('Yogurt greco 170 g','Avena 50 g','Mandorle 20 g'),
+    cena:L('Riso 120 g','Spigola 180 g','Verdure 200 g','Olio EVO 20 g'),
+    prenanna:'Yogurt bianco 150 g e noci 15 g'}},
+  nuopesi:{nome:'Nuoto + palestra (proposta)',kcal:'',tag:'Proposta derivata dal piano, da confermare col nutrizionista',meals:{
+    colazione:L('Latte 250 ml','Avena 80 g','Banana 120 g','Miele 20 g','Burro di arachidi 20 g'),
+    spuntino:L('Pane 80 g','Prosciutto crudo sgrassato 50 g'),
+    pranzo:L('Pasta 130 g','Tonno al naturale sgocciolato 100 g','Pomodorini','Olio EVO 20 g'),
+    pre:'Pane 60 g e marmellata 30 g',
+    durante:'30 g di carboidrati in soluzione (nuoto)',
+    cena:L('Riso 100 g','Manzo magro 150 g','Verdure 200 g','Olio EVO 15 g'),
+    prenanna:'Yogurt greco 170 g e mandorle 20 g'}}
+};
+var ORDINE=['lun','mar','nuopesi','mer','gio','ven','sab','dom'];
+
+var DEFAULT_TURNI={
+  mattina:{label:'Mattina',orario:'06:00–14:00'},
+  pomeriggio:{label:'Pomeriggio',orario:'14:00–22:00'},
+  notte:{label:'Notte',orario:'22:00–06:00'},
+  riposo:{label:'Riposo',orario:''}
+};
+var TURNO_COL={mattina:'orange',pomeriggio:'blue',notte:'purple',riposo:'green'};
+var TIPO={
+  'Nuoto':{c:'teal',i:'M2 9c2.2 0 2.2-2 5-2s2.8 2 5 2 2.8-2 5-2 2.8 2 5 2M2 16c2.2 0 2.2-2 5-2s2.8 2 5 2 2.8-2 5-2 2.8 2 5 2'},
+  'Bici':{c:'orange',i:'M6 12.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7M18 12.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7M6 16l4-8h5l3 8M10 8l3 8'},
+  'Corsa':{c:'green',i:'M3 12h4l3-8 4 16 3-8h4'},
+  'Pesi':{c:'red',i:'M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12'},
+  'Brick':{c:'purple',i:'M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5'},
+  'Mobilità':{c:'blue',i:'M12 20s-7-4.4-8.5-9A4.5 4.5 0 0 1 12 7.8 4.5 4.5 0 0 1 20.5 11c-1.5 4.6-8.5 9-8.5 9z'},
+  'Altro':{c:'gray',i:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 10a2 2 0 1 0 0 4 2 2 0 1 0 0-4'}
+};
+var ICON={
+  home:'M4 11l8-7 8 7M6 10v10h12V10',
+  grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  sliders:'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4',
+  clock:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 7v5l3 2',
+  bolt:'M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12',
+  close:'M6 6l12 12M18 6L6 18',
+  chevL:'M15 5l-7 7 7 7',
+  chevR:'M9 5l7 7-7 7'
+};
+
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function pad(n){return n<10?'0'+n:''+n;}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return iso(d);}
+function monday(s){var d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function blank(){return {turno:'',menu:'',workouts:[],meals:{},done:{},note:''};}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function ic(d,size){var z=size||22;return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';}
+function col(n){return 'var(--'+(n||'gray')+')';}
+function filled(v){return typeof v==='string'&&v.trim()!=='';}
+
+function load(){
+  var st=null;
+  try{st=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+  if(!st||typeof st!=='object'||!st.days){st={days:{},settings:{}};}
+  st.settings=st.settings||{};
+  st.settings.turni=st.settings.turni||clone(DEFAULT_TURNI);
+  if(st.v!==VERSION){
+    /* migrazione dalla prima versione: spuntini rinominati, carico sostituito dal menu del piano */
+    Object.keys(st.days).forEach(function(k){
+      var d=st.days[k];if(!d)return;
+      d.meals=d.meals||{};d.done=d.done||{};
+      if(d.meals.spuntino1!==undefined){if(!filled(d.meals.spuntino))d.meals.spuntino=d.meals.spuntino1;delete d.meals.spuntino1;}
+      if(d.meals.spuntino2!==undefined){if(!filled(d.meals.merenda))d.meals.merenda=d.meals.spuntino2;delete d.meals.spuntino2;}
+      if(d.done.spuntino1!==undefined){d.done.spuntino=d.done.spuntino1;delete d.done.spuntino1;}
+      if(d.done.spuntino2!==undefined){d.done.merenda=d.done.spuntino2;delete d.done.spuntino2;}
+      delete d.carico;
+      if(d.menu===undefined)d.menu='';
+    });
+    st.settings.templates={};
+    st.v=VERSION;
+  }
+  st.settings.templates=st.settings.templates||{};
+  ORDINE.forEach(function(id){
+    if(!st.settings.templates[id])st.settings.templates[id]=clone(PIANO[id]);
+    st.settings.templates[id].meals=st.settings.templates[id].meals||{};
+  });
+  return st;
+}
+var state=load();
+var sel=iso(new Date());
+var view='giorno';
+var showForm=false;
+var showImport=false;
+var showAllMeals=false;
+var timer=null;
+
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));}
+  catch(e){toast('Salvataggio non riuscito: controlla lo spazio del browser');}
+}
+function saveSoon(){clearTimeout(timer);timer=setTimeout(save,300);}
+function ensure(date){var k=date||sel;if(!state.days[k])state.days[k]=blank();var d=state.days[k];d.workouts=d.workouts||[];d.meals=d.meals||{};d.done=d.done||{};return d;}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+function fmtLong(s){return cap(parse(s).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}));}
+function fmtWd(s){return parse(s).toLocaleDateString('it-IT',{weekday:'short'}).replace('.','');}
+function turnoLabel(d){var t=state.settings.turni[d.turno];return t?t.label:'';}
+function tpl(id){return state.settings.templates[id]||null;}
+function go(s){sel=s;showForm=false;render();}
+function fillFromTemplate(d,id){
+  var t=tpl(id);if(!t)return;
+  MEALS.forEach(function(m){d.meals[m[0]]=t.meals[m[0]]||'';});
+  d.done={};
+}
+
+function applyTheme(){
+  var t='auto';
+  try{t=localStorage.getItem(THEME_KEY)||'auto';}catch(e){}
+  if(t==='auto')document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme',t);
+}
+function getTheme(){try{return localStorage.getItem(THEME_KEY)||'auto';}catch(e){return 'auto';}}
+
+function buildNav(){
+  document.getElementById('rail').innerHTML=
+    '<button class="navb" data-a="view" data-view="giorno">'+ic(ICON.home,26)+'<span>Giorno</span></button>'+
+    '<button class="navb" data-a="view" data-view="settimana">'+ic(ICON.grid,26)+'<span>Settimana</span></button>'+
+    '<button class="navb" data-a="view" data-view="impostazioni">'+ic(ICON.sliders,26)+'<span>Impostazioni</span></button>';
+}
+
+function seg(items,cur,action){
+  return '<div class="seg">'+items.map(function(it){
+    return '<button class="'+(cur===it[0]?'on':'')+'" data-a="'+action+'" data-k="'+it[0]+'">'+esc(it[1])+'</button>';
+  }).join('')+'</div>';
+}
+
+function ring(done,total,color){
+  var c=2*Math.PI*24,dash=total?c*done/total:0;
+  return '<svg class="ring" width="46" height="46" viewBox="0 0 60 60" aria-hidden="true">'+
+    '<circle cx="30" cy="30" r="24" fill="none" stroke="var(--fill)" stroke-width="7"/>'+
+    '<circle cx="30" cy="30" r="24" fill="none" stroke="'+color+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+dash.toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 30 30)"/></svg>';
+}
+
+function weekStrip(){
+  var start=monday(sel),today=iso(new Date()),out='<div class="strip">';
+  for(var i=0;i<7;i++){
+    var s=addDays(start,i),d=state.days[s]||blank();
+    var dots=(d.workouts||[]).slice(0,4).map(function(w){return '<i style="background:'+col((TIPO[w.tipo]||TIPO.Altro).c)+'"></i>';}).join('');
+    out+='<button class="sd'+(s===sel?' on':'')+(s===today?' today':'')+'" data-a="goto" data-d="'+s+'">'+
+      '<span class="wd">'+esc(fmtWd(s))+'</span><span class="n">'+parse(s).getDate()+'</span>'+
+      '<span class="dots">'+dots+'</span><span class="tt">'+esc(turnoLabel(d))+'</span></button>';
+  }
+  return out+'</div>';
+}
+
+function renderDay(){
+  var d=state.days[sel]||blank();
+  d.workouts=d.workouts||[];d.meals=d.meals||{};d.done=d.done||{};
+  var T=state.settings.turni,today=iso(new Date());
+  var tc=TURNO_COL[d.turno]||'gray';
+  var tot=0,fatti=0;
+  d.workouts.forEach(function(w){tot+=parseInt(w.durata,10)||0;if(w.fatto)fatti++;});
+  var withText=MEALS.filter(function(m){return filled(d.meals[m[0]]);});
+  var md=withText.filter(function(m){return d.done[m[0]];}).length;
+  var tp=d.menu?tpl(d.menu):null;
+
+  var head='<div class="head"><div><div class="eyebrow">'+(sel===today?'Oggi':parse(sel).getFullYear())+'</div><h1>'+esc(fmtLong(sel))+'</h1></div>'+
+    '<div class="headtools"><div class="seg"><button data-a="prev" aria-label="Giorno prima">'+ic(ICON.chevL,18)+'</button><button data-a="today">Oggi</button><button data-a="next" aria-label="Giorno dopo">'+ic(ICON.chevR,18)+'</button></div>'+
+    '<input class="datepick" type="date" data-a="jump" value="'+sel+'" aria-label="Vai a una data"></div></div>';
+
+  var tiles='<div class="tiles">'+
+    '<div class="tile"><div class="bub" style="--c:'+col(tc)+'">'+ic(ICON.clock,24)+'</div><div style="min-width:0"><div class="lbl">Turno</div><div class="val">'+esc(d.turno&&T[d.turno]?T[d.turno].label:'Da scegliere')+'</div><div class="sub">'+esc(d.turno&&T[d.turno]&&T[d.turno].orario?T[d.turno].orario:' ')+'</div></div></div>'+
+    '<div class="tile"><div class="bub" style="--c:var(--blue)">'+ic(ICON.bolt,24)+'</div><div style="min-width:0"><div class="lbl">Allenamento</div><div class="val">'+(d.workouts.length?fatti+' di '+d.workouts.length+' fatti':'Nessuno')+'</div><div class="sub">'+(tot?tot+' min in programma':'Giornata libera')+'</div></div></div>'+
+    '<div class="tile">'+ring(md,withText.length,'var(--green)')+'<div style="min-width:0"><div class="lbl">Pasti</div><div class="val">'+(withText.length?md+' di '+withText.length:'Nessuno')+'</div><div class="sub">'+(tp?(tp.kcal?esc(tp.kcal)+' kcal · ':'')+esc(tp.nome):'Menu non scelto')+'</div></div></div>'+
+    '</div>';
+
+  var turnoSeg=seg(Object.keys(T).map(function(k){return [k,T[k].label];}),d.turno,'turno');
+  var secTurno='<div class="sec"><div class="sec-h">Turno di lavoro</div><div class="group"><div class="item col">'+turnoSeg+
+    (d.turno&&T[d.turno]&&T[d.turno].orario?'<div class="sm">'+esc(T[d.turno].orario)+'</div>':'')+'</div></div></div>';
+
+  var wrows=d.workouts.length?d.workouts.map(function(w){
+    var t=TIPO[w.tipo]||TIPO.Altro;
+    return '<div class="item'+(w.fatto?' fatto':'')+'"><div class="bub-s" style="--c:'+col(t.c)+'">'+ic(t.i,20)+'</div>'+
+      '<div class="grow"><div class="ttl">'+esc(w.tipo)+(w.durata?' · '+esc(w.durata)+' min':'')+'</div>'+(w.note?'<div class="sm tx">'+esc(w.note)+'</div>':'')+'</div>'+
+      '<label class="check"><input type="checkbox" data-a="wdone" data-id="'+w.id+'"'+(w.fatto?' checked':'')+'><span></span></label>'+
+      '<button class="x" data-a="wdel" data-id="'+w.id+'" aria-label="Elimina">'+ic(ICON.close,18)+'</button></div>';
+  }).join(''):'<div class="empty">Nessun allenamento previsto.</div>';
+  var tipi=TIPI.map(function(t){return '<option>'+t+'</option>';}).join('');
+  var wform=showForm?
+    '<form id="wform" novalidate><div class="item col"><div class="row2"><select class="in" name="tipo" aria-label="Tipo">'+tipi+'</select>'+
+    '<input class="in" type="number" name="durata" min="0" step="1" inputmode="numeric" placeholder="Minuti" aria-label="Durata in minuti"></div>'+
+    '<input class="in" type="text" name="note" placeholder="Note (zona, serie, distanza…)">'+
+    '<div class="acts"><button type="button" class="gbtn" data-a="cancelform">Annulla</button><button type="submit" class="pbtn">Aggiungi</button></div></div></form>':
+    '<div class="item"><button class="lk" data-a="showform">Aggiungi allenamento</button></div>';
+  var secWork='<div class="sec"><div class="sec-h">Allenamento</div><div class="group">'+wrows+wform+'</div></div>';
+
+  var secNote='<div class="sec"><div class="sec-h">Note</div><div class="group"><div class="item"><textarea class="bare auto" data-a="note" rows="2" placeholder="Appunti del giorno">'+esc(d.note||'')+'</textarea></div></div></div>';
+
+  var visible=(showAllMeals||!withText.length)?MEALS:withText;
+  var hidden=MEALS.length-visible.length;
+  var mrows=visible.map(function(m){
+    return '<div class="item top'+(d.done[m[0]]?' fatto':'')+'"><label class="check" style="margin-top:2px"><input type="checkbox" data-a="mdone" data-k="'+m[0]+'"'+(d.done[m[0]]?' checked':'')+'><span></span></label>'+
+      '<div class="grow tx"><div class="mlabel">'+m[1]+'</div><textarea class="bare auto" data-a="meal" data-k="'+m[0]+'" rows="1" placeholder="Cosa mangi">'+esc(d.meals[m[0]]||'')+'</textarea></div></div>';
+  }).join('');
+  var opts='<option value="">Nessun menu</option>'+ORDINE.map(function(id){
+    var t=tpl(id);return '<option value="'+id+'"'+(d.menu===id?' selected':'')+'>'+esc(t.nome)+(t.kcal?' · '+esc(t.kcal)+' kcal':'')+'</option>';
+  }).join('');
+  var secFood='<div class="sec"><div class="sec-h">Alimentazione</div><div class="group">'+
+    '<div class="item col"><div class="sm">Menu del piano'+(tp?' · '+esc(tp.tag):'')+'</div><select class="in" data-a="menu" aria-label="Menu del piano">'+opts+'</select></div>'+
+    (tp?'<div class="item"><button class="lk" data-a="applytpl">Ripristina il menu del piano</button></div>':'')+
+    mrows+
+    (withText.length&&(hidden>0||showAllMeals)?'<div class="item"><button class="lk" data-a="togglemeals">'+(showAllMeals?'Nascondi i pasti vuoti':'Mostra tutti i pasti')+'</button></div>':'')+
+    '</div></div>';
+
+  return head+weekStrip()+tiles+'<div class="cols"><div>'+secTurno+secWork+secNote+'</div><div>'+secFood+'</div></div>';
+}
+
+function importPanel(){
+  if(!showImport)return '';
+  return '<div class="sec"><div class="sec-h">Carica settimana</div><div class="group"><div class="item col">'+
+    '<div class="sm">Incolla qui il testo preparato da Claude, oppure scegli il file. Vengono sostituiti solo allenamenti e pasti dei giorni presenti nel testo: i turni e le spunte dei giorni non toccati restano come sono.</div>'+
+    '<textarea class="in" id="pastebox" rows="5" placeholder="{ &quot;giorni&quot;: { … } }"></textarea>'+
+    '<div class="acts"><label class="gbtn" style="display:inline-flex;align-items:center;cursor:pointer">Scegli file<input type="file" accept=".json,application/json,text/plain" data-a="importweek" style="display:none"></label>'+
+    '<button class="gbtn" data-a="cancelimport">Annulla</button><button class="pbtn" data-a="doimport">Carica</button></div></div></div></div>';
+}
+
+function loadRemote(){
+  if(location.protocol==='file:')return;
+  fetch('dati.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null;}).then(function(txt){
+    if(!txt)return;
+    var o;try{o=JSON.parse(txt);}catch(e){return;}
+    if(!o||!o.versione||String(o.versione)===String(state.remoteV))return;
+    if(applyImport(txt,true)){state.remoteV=String(o.versione);save();}
+  }).catch(function(){});
+}
+
+function applyImport(text,silent){
+  var a=text.indexOf('{'),b=text.lastIndexOf('}'),obj;
+  if(a<0||b<=a){toast('Testo non valido');return false;}
+  try{obj=JSON.parse(text.slice(a,b+1));}catch(e){toast('Testo non valido: copialo di nuovo per intero');return false;}
+  var g=obj&&obj.giorni;
+  var dates=g&&typeof g==='object'?Object.keys(g).filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k);}).sort():[];
+  if(!dates.length&&!obj.menuTipo){toast('Nessun giorno trovato nel testo');return false;}
+  var msg='Caricare '+dates.length+' giorni'+(dates.length?' ('+dates[0].split('-').reverse().join('/')+' – '+dates[dates.length-1].split('-').reverse().join('/')+')':'')+
+    (obj.menuTipo?' e i menu del piano':'')+'? Allenamenti e pasti di quei giorni vengono sostituiti.';
+  if(!silent&&!confirm(msg))return false;
+  var legacy={spuntino1:'spuntino',spuntino2:'merenda'};
+  dates.forEach(function(k){
+    var src=g[k]||{},d=ensure(k);
+    if(typeof src.turno==='string'&&state.settings.turni[src.turno])d.turno=src.turno;
+    if(typeof src.menu==='string'&&tpl(src.menu)){d.menu=src.menu;fillFromTemplate(d,src.menu);}
+    if(Array.isArray(src.workouts)){
+      d.workouts=src.workouts.map(function(w){
+        return {id:uid(),tipo:TIPI.indexOf(w.tipo)>=0?w.tipo:'Altro',durata:w.durata==null?'':String(w.durata),note:w.note?String(w.note):'',fatto:false};
+      });
+    }
+    if(src.meals&&typeof src.meals==='object'){
+      Object.keys(src.meals).forEach(function(mk){
+        var key=legacy[mk]||mk;
+        if(MEALS.some(function(m){return m[0]===key;})&&typeof src.meals[mk]==='string')d.meals[key]=src.meals[mk];
+      });
+    }
+    if(typeof src.note==='string')d.note=src.note;
+  });
+  if(obj.menuTipo&&typeof obj.menuTipo==='object'){
+    Object.keys(obj.menuTipo).forEach(function(id){
+      var t=tpl(id),src=obj.menuTipo[id];
+      if(t&&src&&typeof src==='object')MEALS.forEach(function(m){if(typeof src[m[0]]==='string')t.meals[m[0]]=src[m[0]];});
+    });
+  }
+  save();
+  showImport=false;
+  if(dates.length&&!silent)sel=dates[0];
+  render();
+  toast(silent?'Piano aggiornato':'Settimana caricata');
+  return true;
+}
+
+function renderWeek(){
+  var start=monday(sel),today=iso(new Date());
+  var a=parse(start),b=parse(addDays(start,6));
+  var title=a.getDate()+(a.getMonth()!==b.getMonth()?' '+a.toLocaleDateString('it-IT',{month:'long'}):'')+' – '+b.getDate()+' '+b.toLocaleDateString('it-IT',{month:'long'});
+  var out='<div class="head"><div><div class="eyebrow">Settimana</div><h1>'+esc(title)+'</h1></div>'+
+    '<div class="headtools"><button class="gbtn" data-a="showimport">Carica settimana</button><div class="seg"><button data-a="wprev" aria-label="Settimana prima">'+ic(ICON.chevL,18)+'</button><button data-a="today">Questa</button><button data-a="wnext" aria-label="Settimana dopo">'+ic(ICON.chevR,18)+'</button></div></div></div>'+importPanel()+'<div class="wk">';
+  for(var i=0;i<7;i++){
+    var s=addDays(start,i),d=state.days[s]||blank();
+    var wo=(d.workouts||[]).map(function(w){
+      var t=TIPO[w.tipo]||TIPO.Altro;
+      return '<div class="wl'+(w.fatto?' d':'')+'" style="--c:'+col(t.c)+'">'+ic(t.i,18)+'<span>'+esc(w.tipo)+(w.durata?' · '+esc(w.durata)+' min':'')+'</span></div>';
+    }).join('');
+    var wt=MEALS.filter(function(m){return filled(d.meals&&d.meals[m[0]]);});
+    var md=wt.filter(function(m){return d.done&&d.done[m[0]];}).length;
+    var tp=d.menu?tpl(d.menu):null;
+    var pc=filled(d.meals&&d.meals.pranzo)?'<div class="wm">Pranzo · '+esc(d.meals.pranzo.replace(/\s+/g,' '))+'</div>':'';
+    var cn=filled(d.meals&&d.meals.cena)?'<div class="wm">Cena · '+esc(d.meals.cena.replace(/\s+/g,' '))+'</div>':'';
+    out+='<button class="wc'+(s===sel?' on':'')+'" data-a="gotoday" data-d="'+s+'"><div class="dn"><span>'+esc(fmtLong(s))+'</span>'+(s===today?'<span class="pill" style="--c:var(--blue)">Oggi</span>':'')+'</div>'+
+      '<div style="margin-bottom:6px">'+(d.turno?'<span class="pill" style="--c:'+col(TURNO_COL[d.turno])+'">'+esc(turnoLabel(d))+'</span>':'<span class="sm">Turno non impostato</span>')+
+      (tp&&tp.kcal?' <span class="pill" style="--c:var(--gray)">'+esc(tp.kcal)+' kcal</span>':'')+'</div>'+
+      (wo||'<div class="wm">Nessun allenamento</div>')+pc+cn+
+      (wt.length?'<div class="wm">Pasti completati · '+md+'/'+wt.length+'</div>':'<div class="wm">Nessun menu</div>')+'</button>';
+  }
+  return out+'</div>';
+}
+
+function renderSettings(){
+  var T=state.settings.turni;
+  var theme=getTheme();
+  var turni=Object.keys(T).map(function(k){
+    return '<div class="item"><div class="bub-s" style="--c:'+col(TURNO_COL[k])+'">'+ic(ICON.clock,20)+'</div><div class="grow row2">'+
+      '<input class="in" type="text" data-a="s-label" data-k="'+k+'" value="'+esc(T[k].label)+'" aria-label="Nome turno">'+
+      '<input class="in" type="text" data-a="s-orario" data-k="'+k+'" value="'+esc(T[k].orario)+'" placeholder="Orario" aria-label="Orario"></div></div>';
+  }).join('');
+  var tpls=ORDINE.map(function(id){
+    var t=tpl(id);
+    var rows=MEALS.map(function(m){
+      return '<div class="item top"><div class="grow"><div class="mlabel">'+m[1]+'</div><textarea class="bare auto" data-a="s-tpl" data-c="'+id+'" data-k="'+m[0]+'" rows="1" placeholder="—">'+esc(t.meals[m[0]]||'')+'</textarea></div></div>';
+    }).join('');
+    return '<details class="tpl"><summary><div class="grow"><b>'+esc(t.nome)+'</b><span class="sm">'+(t.kcal?esc(t.kcal)+' kcal · ':'')+esc(t.tag)+'</span></div></summary>'+rows+'</details>';
+  }).join('');
+  return '<div class="head"><div><h1>Impostazioni</h1></div></div>'+
+    '<div class="cols"><div>'+
+    '<div class="sec"><div class="sec-h">Aspetto</div><div class="group"><div class="item col">'+seg([['auto','Auto'],['light','Chiaro'],['dark','Scuro']],theme,'theme')+'</div></div></div>'+
+    '<div class="sec"><div class="sec-h">Turni</div><div class="group">'+turni+'</div></div>'+
+    '<div class="sec"><div class="sec-h">Backup</div><div class="group">'+
+      '<div class="item"><div class="grow"><div class="sm">I dati sono salvati su questo dispositivo. Esporta un backup ogni tanto, o per copiarli su un altro dispositivo.</div></div></div>'+
+      '<div class="item"><button class="lk" data-a="export">Esporta backup</button></div>'+
+      '<div class="item"><label class="lk" style="display:flex;align-items:center;cursor:pointer">Importa backup<input type="file" accept="application/json" data-a="import" style="display:none"></label></div>'+
+    '</div></div>'+
+    '</div><div>'+
+    '<div class="sec"><div class="sec-h">Menu del piano nutrizionale</div>'+tpls+
+      '<div class="group"><div class="item"><button class="lk" data-a="resettpl">Ripristina il piano originale</button></div></div></div>'+
+    '</div></div>';
+}
+
+function autosize(t){t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+
+function render(){
+  var html=view==='giorno'?renderDay():view==='settimana'?renderWeek():renderSettings();
+  document.getElementById('app').innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll('.navb'),function(t){t.classList.toggle('on',t.getAttribute('data-view')===view);});
+  Array.prototype.forEach.call(document.querySelectorAll('textarea.auto'),autosize);
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');
+  if(!b)return;
+  var tag=b.tagName;
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||tag==='LABEL')return;
+  var a=b.getAttribute('data-a'),k=b.getAttribute('data-k'),id=b.getAttribute('data-id');
+  var d;
+  if(a==='view'){view=b.getAttribute('data-view');showForm=false;showImport=false;render();window.scrollTo(0,0);return;}
+  if(a==='prev'){go(addDays(sel,-1));return;}
+  if(a==='next'){go(addDays(sel,1));return;}
+  if(a==='today'){go(iso(new Date()));return;}
+  if(a==='wprev'){go(addDays(sel,-7));return;}
+  if(a==='wnext'){go(addDays(sel,7));return;}
+  if(a==='goto'){go(b.getAttribute('data-d'));return;}
+  if(a==='gotoday'){view='giorno';go(b.getAttribute('data-d'));window.scrollTo(0,0);return;}
+  if(a==='showimport'){showImport=true;render();return;}
+  if(a==='cancelimport'){showImport=false;render();return;}
+  if(a==='doimport'){var pb=document.getElementById('pastebox');applyImport(pb?pb.value:'');return;}
+  if(a==='showform'){showForm=true;render();return;}
+  if(a==='cancelform'){showForm=false;render();return;}
+  if(a==='togglemeals'){showAllMeals=!showAllMeals;render();return;}
+  if(a==='turno'){d=ensure();d.turno=(d.turno===k)?'':k;save();render();return;}
+  if(a==='theme'){try{localStorage.setItem(THEME_KEY,k);}catch(err){}applyTheme();render();return;}
+  if(a==='wdel'){d=ensure();d.workouts=d.workouts.filter(function(w){return w.id!==id;});save();render();return;}
+  if(a==='applytpl'){
+    d=ensure();
+    if(!d.menu||!tpl(d.menu))return;
+    if(!confirm('Rimettere i pasti di questo giorno come nel piano?'))return;
+    fillFromTemplate(d,d.menu);
+    save();render();return;
+  }
+  if(a==='resettpl'){
+    if(!confirm('Ripristinare tutti i menu come nel piano originale? Le modifiche ai menu vanno perse.'))return;
+    ORDINE.forEach(function(x){state.settings.templates[x]=clone(PIANO[x]);});
+    save();render();toast('Piano ripristinato');return;
+  }
+  if(a==='export'){
+    var blob=new Blob([JSON.stringify(state,null,1)],{type:'application/json'});
+    var link=document.createElement('a');
+    link.href=URL.createObjectURL(blob);
+    link.download='piano-backup-'+iso(new Date())+'.json';
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(function(){URL.revokeObjectURL(link.href);},1000);
+    return;
+  }
+});
+
+document.addEventListener('change',function(e){
+  var t=e.target,a=t.getAttribute&&t.getAttribute('data-a');
+  if(!a)return;
+  var d;
+  if(a==='wdone'){d=ensure();d.workouts.forEach(function(w){if(w.id===t.getAttribute('data-id'))w.fatto=t.checked;});save();render();return;}
+  if(a==='mdone'){d=ensure();d.done[t.getAttribute('data-k')]=t.checked;save();render();return;}
+  if(a==='jump'){if(t.value){go(t.value);}return;}
+  if(a==='menu'){
+    d=ensure();
+    var v=t.value;
+    if(!v){d.menu='';save();render();return;}
+    var has=MEALS.some(function(m){return filled(d.meals[m[0]]);});
+    if(has&&!confirm('Sostituire i pasti di questo giorno con il menu «'+tpl(v).nome+'»?')){render();return;}
+    d.menu=v;fillFromTemplate(d,v);
+    save();render();return;
+  }
+  if(a==='importweek'){
+    var wf=t.files&&t.files[0];if(!wf)return;
+    var wr=new FileReader();
+    wr.onload=function(){applyImport(String(wr.result));};
+    wr.readAsText(wf);
+    return;
+  }
+  if(a==='import'){
+    var f=t.files&&t.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var obj=JSON.parse(r.result);
+        if(!obj||typeof obj!=='object'||!obj.days)throw new Error('formato');
+        if(!confirm('Importare il backup? Sostituisce i dati attuali di questo dispositivo.'))return;
+        localStorage.setItem(KEY,JSON.stringify(obj));
+        state=load();render();toast('Backup importato');
+      }catch(err){toast('File non valido');}
+    };
+    r.readAsText(f);
+  }
+});
+
+document.addEventListener('input',function(e){
+  var t=e.target,a=t.getAttribute&&t.getAttribute('data-a');
+  if(!a)return;
+  if(t.tagName==='TEXTAREA'&&t.classList.contains('auto'))autosize(t);
+  if(a==='meal'){ensure().meals[t.getAttribute('data-k')]=t.value;saveSoon();return;}
+  if(a==='note'){ensure().note=t.value;saveSoon();return;}
+  if(a==='s-label'){state.settings.turni[t.getAttribute('data-k')].label=t.value;saveSoon();return;}
+  if(a==='s-orario'){state.settings.turni[t.getAttribute('data-k')].orario=t.value;saveSoon();return;}
+  if(a==='s-tpl'){tpl(t.getAttribute('data-c')).meals[t.getAttribute('data-k')]=t.value;saveSoon();return;}
+});
+
+document.addEventListener('submit',function(e){
+  if(e.target.id!=='wform')return;
+  e.preventDefault();
+  var f=e.target,d=ensure();
+  d.workouts.push({id:uid(),tipo:f.tipo.value,durata:f.durata.value,note:f.note.value.trim(),fatto:false});
+  showForm=false;
+  save();render();
+});
+
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')save();else loadRemote();});
+window.addEventListener('pagehide',save);
+
+applyTheme();
+buildNav();
+render();
+loadRemote();
+})();
+</script>
+</body>
+</html>
