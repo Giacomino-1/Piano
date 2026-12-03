@@ -465,7 +465,7 @@ function applyImport(text,silent){
     if(typeof src.menu==='string'&&tpl(src.menu)){d.menu=src.menu;fillFromTemplate(d,src.menu);}
     if(Array.isArray(src.workouts)){
       d.workouts=src.workouts.map(function(w){
-        return {id:uid(),tipo:TIPI.indexOf(w.tipo)>=0?w.tipo:'Altro',durata:w.durata==null?'':String(w.durata),note:w.note?String(w.note):'',fatto:false};
+        return {id:uid(),tipo:TIPI.indexOf(w.tipo)>=0?w.tipo:'Altro',durata:w.durata==null?'':String(w.durata),note:w.note?String(w.note):'',fatto:w.fatto===true};
       });
     }
     if(src.meals&&typeof src.meals==='object'){
