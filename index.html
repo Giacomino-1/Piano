@@ -233,8 +233,8 @@ var PIANO={
 var ORDINE=['lun','mar','nuopesi','mer','gio','ven','sab','dom'];
 
 var DEFAULT_TURNI={
-  mattina:{label:'Mattina',orario:'06:00–14:00'},
-  pomeriggio:{label:'Pomeriggio',orario:'14:00–22:00'},
+  mattina:{label:'Primo',orario:'06:00–14:00'},
+  pomeriggio:{label:'Secondo',orario:'14:00–22:00'},
   notte:{label:'Notte',orario:'22:00–06:00'},
   riposo:{label:'Riposo',orario:''}
 };
@@ -480,6 +480,15 @@ function applyImport(text,silent){
     Object.keys(obj.menuTipo).forEach(function(id){
       var t=tpl(id),src=obj.menuTipo[id];
       if(t&&src&&typeof src==='object')MEALS.forEach(function(m){if(typeof src[m[0]]==='string')t.meals[m[0]]=src[m[0]];});
+    });
+  }
+  if(obj.turni&&typeof obj.turni==='object'){
+    Object.keys(obj.turni).forEach(function(k){
+      var t=state.settings.turni[k],s=obj.turni[k];
+      if(t&&s&&typeof s==='object'){
+        if(typeof s.label==='string'&&s.label)t.label=s.label;
+        if(typeof s.orario==='string')t.orario=s.orario;
+      }
     });
   }
   save();

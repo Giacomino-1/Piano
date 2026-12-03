@@ -1,6 +1,11 @@
-{"versione":"2026-12-03-1","giorni":{
-"2026-11-30":{"workouts":[{"tipo":"Nuoto","durata":96,"note":"3500 m","fatto":true},{"tipo":"Pesi","durata":45,"fatto":true}]},
-"2026-12-01":{"workouts":[{"tipo":"Bici","durata":65,"note":"Rulli, 32,2 km","fatto":true}]},
-"2026-12-02":{"workouts":[{"tipo":"Nuoto","durata":90,"note":"3500 m","fatto":true},{"tipo":"Pesi","durata":42,"fatto":true}]},
-"2026-12-03":{"menu":"gio","workouts":[{"tipo":"Corsa","durata":65,"note":"6x1000 Z3 (previsto)"}]}
+{"versione":"2026-12-03-2",
+"turni":{"mattina":{"label":"Primo","orario":"06:00–14:00"},"pomeriggio":{"label":"Secondo","orario":"14:00–22:00"},"notte":{"label":"Notte","orario":"22:00–06:00"},"riposo":{"label":"Riposo","orario":""}},
+"giorni":{
+"2026-11-30":{"turno":"notte","workouts":[{"tipo":"Nuoto","durata":96,"fatto":true},{"tipo":"Pesi","durata":45,"fatto":true}]},
+"2026-12-01":{"turno":"riposo","workouts":[{"tipo":"Bici","durata":65,"note":"Rulli","fatto":true}]},
+"2026-12-02":{"turno":"mattina","workouts":[{"tipo":"Nuoto","durata":90,"fatto":true},{"tipo":"Pesi","durata":42,"fatto":true}]},
+"2026-12-03":{"turno":"pomeriggio","menu":"gio","workouts":[{"tipo":"Corsa","durata":65,"note":"6x1000 Z3, 13,5 km"}]},
+"2026-12-04":{"turno":"pomeriggio","menu":"nuopesi","workouts":[{"tipo":"Pesi","durata":45},{"tipo":"Nuoto","durata":84,"note":"3900 m"}],"meals":{"durante":"75 g di carboidrati in soluzione, distribuiti durante la seduta (nuoto)"}},
+"2026-12-05":{"turno":"riposo","menu":"dom","workouts":[{"tipo":"Corsa","durata":75,"note":"Fondo Z2-Z3 collinare, 16,3 km"}]},
+"2026-12-06":{"turno":"pomeriggio","menu":"sab","workouts":[{"tipo":"Bici","durata":180,"note":"Lungo aerobico"}]}
 }}
