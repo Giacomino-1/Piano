@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-03-3",
+"versione": "2026-12-08-1",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -105,6 +105,42 @@
 "tipo": "Bici",
 "durata": 180,
 "note": "Lungo aerobico"
+}
+]
+},
+"2026-12-07": {
+"workouts": [
+{
+"tipo": "Bici",
+"durata": 111,
+"note": "Strada, 46,5 km, 569 m D+",
+"fatto": true
+}
+]
+},
+"2026-12-08": {
+"menu": "gio",
+"workouts": [
+{
+"tipo": "Corsa",
+"durata": 70,
+"note": "4x1500 Z3, 15,5 km",
+"fatto": true
+}
+]
+},
+"2026-12-09": {
+"menu": "ven",
+"workouts": [
+{
+"tipo": "Bici",
+"durata": 60,
+"note": "Rulli"
+},
+{
+"tipo": "Nuoto",
+"durata": 87,
+"note": "3700 m"
 }
 ]
 }
