@@ -128,6 +128,16 @@ details.tpl[open] summary::after{transform:rotate(-90deg)}
 .wl svg{color:var(--c);flex:none}
 .wm{font-size:14px;color:var(--muted);margin:5px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+.cfg{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:980px){.cfg{grid-template-columns:1fr 1fr}}
+.cfgday.today{outline:2px solid var(--blue)}
+.cfgadd{display:grid;grid-template-columns:1.2fr .7fr 1.6fr auto;gap:8px}
+@media (max-width:560px){.cfgadd{grid-template-columns:1fr 1fr}.cfgadd .gbtn,.cfgadd input[name=note]{grid-column:span 2}}
+.wchips{display:flex;flex-wrap:wrap;gap:6px}
+.wchip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 4px 4px 12px;font-size:15px;font-weight:500;color:var(--ink);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.wchip svg{color:var(--c)}
+.x.sm-x{width:28px;height:28px}
+.cfgday .seg button{padding:8px 6px}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:var(--ink);color:var(--bg);
   padding:11px 18px;border-radius:14px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
@@ -256,7 +266,8 @@ var ICON={
   bolt:'M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12',
   close:'M6 6l12 12M18 6L6 18',
   chevL:'M15 5l-7 7 7 7',
-  chevR:'M9 5l7 7-7 7'
+  chevR:'M9 5l7 7-7 7',
+  edit:'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4'
 };
 
 function clone(o){return JSON.parse(JSON.stringify(o));}
@@ -422,6 +433,7 @@ function buildNav(){
   document.getElementById('rail').innerHTML=
     '<button class="navb" data-a="view" data-view="giorno">'+ic(ICON.home,26)+'<span>Giorno</span></button>'+
     '<button class="navb" data-a="view" data-view="settimana">'+ic(ICON.grid,26)+'<span>Settimana</span></button>'+
+    '<button class="navb" data-a="view" data-view="configura">'+ic(ICON.edit,26)+'<span>Configura</span></button>'+
     '<button class="navb" data-a="view" data-view="impostazioni">'+ic(ICON.sliders,26)+'<span>Impostazioni</span></button>';
 }
 
@@ -613,6 +625,46 @@ function renderWeek(){
   return out+'</div>';
 }
 
+function renderConfig(){
+  var start=monday(sel),today=iso(new Date()),T=state.settings.turni;
+  var a=parse(start),b=parse(addDays(start,6));
+  var title=a.getDate()+(a.getMonth()!==b.getMonth()?' '+a.toLocaleDateString('it-IT',{month:'long'}):'')+' – '+b.getDate()+' '+b.toLocaleDateString('it-IT',{month:'long'});
+  var out='<div class="head"><div><div class="eyebrow">Configura la settimana</div><h1>'+esc(title)+'</h1></div>'+
+    '<div class="headtools"><button class="gbtn" data-a="cfgcopy">Copia settimana prima</button><button class="gbtn" data-a="showimport">Carica testo</button>'+
+    '<div class="seg"><button data-a="wprev" aria-label="Settimana prima">'+ic(ICON.chevL,18)+'</button><button data-a="today">Questa</button><button data-a="wnext" aria-label="Settimana dopo">'+ic(ICON.chevR,18)+'</button></div></div></div>'+
+    importPanel()+
+    '<div class="sm" style="margin:0 16px 14px">Scegli turno, allenamenti e menu di ogni giorno. Il menu riempie da solo tutti i pasti; per cambiare un singolo pasto tocca «Pasti». '+
+    (ghToken()?'Le modifiche arrivano anche sugli altri dispositivi e sulla pagina della mamma.':'<b>Senza la chiave GitHub (in Impostazioni) le modifiche restano solo su questo dispositivo e la mamma non le vede.</b>')+'</div>'+
+    '<div class="cfg">';
+  var tipi=TIPI.map(function(t){return '<option>'+t+'</option>';}).join('');
+  for(var i=0;i<7;i++){
+    var s=addDays(start,i),d=state.days[s]||blank();
+    var tp=d.menu?tpl(d.menu):null;
+    var opts='<option value="">Nessun menu</option>'+ORDINE.map(function(id){
+      var t=tpl(id);return '<option value="'+id+'"'+(d.menu===id?' selected':'')+'>'+esc(t.nome)+(t.kcal?' · '+esc(t.kcal)+' kcal':'')+'</option>';
+    }).join('');
+    var wo=(d.workouts||[]).map(function(w){
+      var t=TIPO[w.tipo]||TIPO.Altro;
+      return '<span class="wchip" style="--c:'+col(t.c)+'">'+ic(t.i,16)+esc(w.tipo)+(w.durata?' '+esc(w.durata)+'′':'')+(w.note?' · '+esc(w.note):'')+
+        '<button class="x sm-x" data-a="cfgwdel" data-d="'+s+'" data-id="'+w.id+'" aria-label="Elimina">'+ic(ICON.close,14)+'</button></span>';
+    }).join('');
+    var nm=MEALS.filter(function(m){return filled(d.meals&&d.meals[m[0]]);}).length;
+    out+='<div class="group cfgday'+(s===today?' today':'')+'">'+
+      '<div class="item"><div class="grow"><div class="ttl">'+esc(fmtLong(s))+(s===today?' <span class="pill" style="--c:var(--blue)">Oggi</span>':'')+'</div></div>'+
+        '<button class="lk" data-a="gotoday" data-d="'+s+'">Pasti ('+nm+') ›</button></div>'+
+      '<div class="item col"><div class="mlabel">Turno</div><div class="seg">'+Object.keys(T).map(function(k){
+        return '<button class="'+(d.turno===k?'on':'')+'" data-a="cfgturno" data-d="'+s+'" data-k="'+k+'">'+esc(T[k].label)+'</button>';}).join('')+'</div></div>'+
+      '<div class="item col"><div class="mlabel">Allenamenti</div>'+(wo?'<div class="wchips">'+wo+'</div>':'')+
+        '<form class="cfgadd" data-d="'+s+'" novalidate><select class="in" name="tipo" aria-label="Tipo">'+tipi+'</select>'+
+        '<input class="in" type="number" name="durata" min="0" step="1" inputmode="numeric" placeholder="Min" aria-label="Minuti">'+
+        '<input class="in" type="text" name="note" placeholder="Note" aria-label="Note">'+
+        '<button type="submit" class="gbtn">Aggiungi</button></form></div>'+
+      '<div class="item col"><div class="mlabel">Menu del piano'+(tp?' · '+esc(tp.tag):'')+'</div><select class="in" data-a="cfgmenu" data-d="'+s+'" aria-label="Menu del piano">'+opts+'</select></div>'+
+    '</div>';
+  }
+  return out+'</div>';
+}
+
 function renderSettings(){
   var T=state.settings.turni;
   var theme=getTheme();
@@ -654,7 +706,7 @@ function renderSettings(){
 function autosize(t){t.style.height='auto';t.style.height=t.scrollHeight+'px';}
 
 function render(){
-  var html=view==='giorno'?renderDay():view==='settimana'?renderWeek():renderSettings();
+  var html=view==='giorno'?renderDay():view==='settimana'?renderWeek():view==='configura'?renderConfig():renderSettings();
   document.getElementById('app').innerHTML=html;
   Array.prototype.forEach.call(document.querySelectorAll('.navb'),function(t){t.classList.toggle('on',t.getAttribute('data-view')===view);});
   Array.prototype.forEach.call(document.querySelectorAll('textarea.auto'),autosize);
@@ -681,6 +733,19 @@ document.addEventListener('click',function(e){
   if(a==='showform'){showForm=true;render();return;}
   if(a==='cancelform'){showForm=false;render();return;}
   if(a==='togglemeals'){showAllMeals=!showAllMeals;render();return;}
+  if(a==='cfgturno'){d=ensure(b.getAttribute('data-d'));d.turno=(d.turno===k)?'':k;save();render();return;}
+  if(a==='cfgwdel'){d=ensure(b.getAttribute('data-d'));d.workouts=d.workouts.filter(function(w){return w.id!==id;});save();render();return;}
+  if(a==='cfgcopy'){
+    var st=monday(sel);
+    if(!confirm('Copiare turni, allenamenti e menu della settimana prima su questa? I giorni di questa settimana vengono sostituiti.'))return;
+    for(var ci=0;ci<7;ci++){
+      var src=state.days[addDays(st,ci-7)];if(!src)continue;
+      d=ensure(addDays(st,ci));
+      d.turno=src.turno||'';d.menu=src.menu||'';d.meals=clone(src.meals||{});d.done={};
+      d.workouts=(src.workouts||[]).map(function(w){return {id:uid(),tipo:w.tipo,durata:w.durata,note:w.note||'',fatto:false};});
+    }
+    save();render();toast('Settimana copiata');return;
+  }
   if(a==='turno'){d=ensure();d.turno=(d.turno===k)?'':k;save();render();return;}
   if(a==='theme'){try{localStorage.setItem(THEME_KEY,k);}catch(err){}applyTheme();render();return;}
   if(a==='wdel'){d=ensure();d.workouts=d.workouts.filter(function(w){return w.id!==id;});save();render();return;}
@@ -725,6 +790,12 @@ document.addEventListener('change',function(e){
   if(a==='wdone'){d=ensure();d.workouts.forEach(function(w){if(w.id===t.getAttribute('data-id'))w.fatto=t.checked;});save();render();return;}
   if(a==='mdone'){d=ensure();d.done[t.getAttribute('data-k')]=t.checked;save();render();return;}
   if(a==='jump'){if(t.value){go(t.value);}return;}
+  if(a==='cfgmenu'){
+    d=ensure(t.getAttribute('data-d'));
+    var cv=t.value;
+    d.menu=cv;if(cv)fillFromTemplate(d,cv);
+    save();render();toast(cv?'Menu applicato':'Menu tolto');return;
+  }
   if(a==='menu'){
     d=ensure();
     var v=t.value;
@@ -769,6 +840,12 @@ document.addEventListener('input',function(e){
 });
 
 document.addEventListener('submit',function(e){
+  if(e.target.classList&&e.target.classList.contains('cfgadd')){
+    e.preventDefault();
+    var cf=e.target,cd=ensure(cf.getAttribute('data-d'));
+    cd.workouts.push({id:uid(),tipo:cf.tipo.value,durata:cf.durata.value,note:cf.note.value.trim(),fatto:false});
+    save();render();return;
+  }
   if(e.target.id!=='wform')return;
   e.preventDefault();
   var f=e.target,d=ensure();
