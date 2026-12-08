@@ -171,6 +171,8 @@ html{font-size:18px}
 .cb{width:28px;height:28px;border-radius:50%;border:2px solid var(--muted);opacity:.7;flex:none;position:relative}
 .cb.on{background:var(--green);border-color:var(--green);opacity:1}
 .cb.on::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.item.subh{min-height:0;padding:12px 16px 4px;font-size:14px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.03em}
+.msub{font-size:13px;font-weight:700;color:var(--orange)}
 .big-empty{font-size:18px;text-align:center;padding:34px 18px}
 .footnote{margin:4px 16px 20px}
 @media (max-width:560px){.mgrid{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.headtools .seg button{padding:8px 9px;font-size:14px}}
@@ -331,6 +333,7 @@ function lines(txt){
   String(txt||'').split('\n').forEach(function(raw){
     var s=raw.trim();if(!s)return;
     if(HEADERS.test(s)){head=s;return;}
+    if(/:$/.test(s)){out.push({n:s.slice(0,-1),q:'',num:0,u:'',sub:true});return;}
     s.split(/\s+e\s+/).forEach(function(p){
       p=p.trim();if(!p)return;
       var m=p.match(/^(.*?)\s+(\d+(?:[.,]\d+)?)\s*(g|ml|kg|l)$/i);
@@ -415,7 +418,7 @@ function dayView(date,eyebrow){
   h+='<div class="cols"><div class="sec"><div class="sec-h">Pranzo</div>'+
     '<div class="group hero'+(ok?' ok':'')+'"><div class="item"><div class="bub-s" style="--c:var(--orange)">'+ic(ICON.bowl,22)+'</div>'+
     '<div class="grow"><div class="ttl">Pranzo'+(ok?' · pronto':'')+'</div><div class="sm">'+esc(pr.head||'Pesi a crudo')+'</div></div></div>'+
-    pr.items.map(function(i){return '<div class="item ing"><span class="grow">'+esc(i.n)+'</span><span class="q">'+esc(i.q)+'</span></div>';}).join('')+
+    pr.items.map(function(i){return i.sub?'<div class="item subh">'+esc(i.n)+'</div>':'<div class="item ing"><span class="grow">'+esc(i.n)+'</span><span class="q">'+esc(i.q)+'</span></div>';}).join('')+
     '<div class="item col"><button class="'+(ok?'gbtn':'pbtn')+' wide" data-a="done" data-k="'+key+'">'+(ok?'✓ Preparato · tocca per annullare':'Segna come preparato')+'</button>'+
     '<div class="sm">Pesi a crudo. L\'olio è extravergine d\'oliva.</div></div></div></div>';
   /* altri pasti */
@@ -425,7 +428,7 @@ function dayView(date,eyebrow){
     var k=date+':'+m[0], dn=!!done[k], r=lines(d.meals[m[0]]);
     h+='<button class="mcard'+(dn?' done':'')+'" data-a="done" data-k="'+k+'"><span class="mk"></span>'+
       '<span class="ml">'+esc(m[1])+'</span>'+(r.head?'<span class="mh">'+esc(r.head)+'</span>':'')+
-      '<span class="mtx">'+r.items.map(function(i){return esc(i.n)+(i.q?' <b>'+esc(i.q)+'</b>':'');}).join('<br>')+'</span></button>';
+      '<span class="mtx">'+r.items.map(function(i){return i.sub?'<span class="msub">'+esc(i.n)+'</span>':esc(i.n)+(i.q?' <b>'+esc(i.q)+'</b>':'');}).join('<br>')+'</span></button>';
   });
   h+='</div></div></div>';
   if(d.note)h+='<div class="group"><div class="item"><div class="grow"><div class="sm">Nota</div>'+esc(d.note)+'</div></div></div>';
@@ -441,7 +444,7 @@ function weekView(){
     h+='<button class="wc'+(i===0?' on':'')+'" data-a="open" data-d="'+k+'"><div class="dn"><span>'+esc(i===0?'Oggi':fmtWd(k))+'</span>'+
       (tt?'<span class="pill" style="--c:'+col(TURNO_COL[d.turno])+'">'+esc(turnoTxt(d))+(tt.orario?' '+esc(tt.orario):'')+'</span>':'')+'</div>'+
       ((d&&d.workouts||[]).map(function(w){return '<div class="wl" style="--c:'+col(TIPO_COL[w.tipo])+'">'+ic(ICON.pulse,16)+esc(w.tipo)+(w.durata?' · '+esc(w.durata)+' min':'')+'</div>';}).join(''))+
-      (pr?'<div class="wp'+(ok?' d':'')+'"><b>Pranzo'+(ok?' ✓':'')+'</b><br>'+esc(pr.items.map(function(x){return x.n+(x.q?' '+x.q:'');}).join(' · '))+'</div>'
+      (pr?'<div class="wp'+(ok?' d':'')+'"><b>Pranzo'+(ok?' ✓':'')+'</b><br>'+esc(pr.items.map(function(x){return x.sub?x.n+':':x.n+(x.q?' '+x.q:'');}).join(' · ').replace(/: · /g,': '))+'</div>'
          :'<div class="wm">Menu non ancora caricato</div>')+'</button>';
   }
   return h+'</div>';
@@ -465,6 +468,7 @@ function shopList(){
       if(m[0]==='durante')return;
       if(shopRange==='pranzi'&&m[0]!=='pranzo')return;
       lines(d.meals[m[0]]).items.forEach(function(it){
+        if(it.sub)return;
         var name=ALIAS[it.n.toLowerCase()]||it.n, key=name.toLowerCase()+'|'+it.u;
         if(!tot[key])tot[key]={n:name,u:it.u,num:0,times:0};
         tot[key].num+=it.num;tot[key].times++;
