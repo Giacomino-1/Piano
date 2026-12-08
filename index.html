@@ -878,7 +878,7 @@ applyTheme();
 buildNav();
 render();
 refreshAll(false);
-setInterval(function(){if(ghToken()&&document.visibilityState==='visible')refreshAll(false);},120000);
+setInterval(function(){if(document.visibilityState==='visible')refreshAll(false);},ghToken()?60000:300000);
 })();
 </script>
 </body>

@@ -285,6 +285,7 @@ var ORDINE=['lun','mar','nuopesi','rulnuo','mer','gio','ven','sab','cicllungo','
 var DONE_KEY='cucina-fatto-v1', SHOP_KEY='cucina-spesa-v1';
 var TURNI={mattina:{label:'Primo',orario:'06:00–14:00'},pomeriggio:{label:'Secondo',orario:'14:00–22:00'},notte:{label:'Notte',orario:'22:00–06:00'},riposo:{label:'Riposo',orario:''}};
 var days={};          /* data -> {turno, menu, workouts, meals} */
+var statoOk=true, lastUpd='';
 var view='oggi', sel=null, shopRange='7';
 var done=read(DONE_KEY,{}), shop=read(SHOP_KEY,{});
 
@@ -305,8 +306,17 @@ function toast(m){var t=document.getElementById('toast');t.textContent=m;t.class
 function b64dec(s){return decodeURIComponent(escape(atob(String(s).replace(/\s/g,''))));}
 function loadAll(){
   var a=fetch('dati.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
-  var b=fetch('https://api.github.com/repos/Giacomino-1/Piano/contents/stato.json?ref=main&t='+Date.now(),{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}})
-    .then(function(r){return r.ok?r.json():null;}).then(function(j){return j?JSON.parse(b64dec(j.content)):null;}).catch(function(){return null;});
+  /* stato.json = le modifiche fatte dal sito. Richiesta condizionata (ETag): se non è cambiato GitHub risponde 304,
+     che non consuma il limite di letture. Se la lettura non riesce si usa l'ultima copia buona, mai solo dati.json. */
+  var sc=read('cucina-stato',null), h={'Accept':'application/vnd.github+json'};
+  if(sc&&sc.etag&&sc.stato)h['If-None-Match']=sc.etag;
+  var b=fetch('https://api.github.com/repos/Giacomino-1/Piano/contents/stato.json?ref=main',{cache:'no-store',headers:h})
+    .then(function(r){
+      if(r.status===304&&sc){statoOk=true;return sc.stato;}
+      if(!r.ok){statoOk=r.status===404;return sc?sc.stato:null;}
+      var et=r.headers.get('ETag');
+      return r.json().then(function(j){var st=JSON.parse(b64dec(j.content));write('cucina-stato',{etag:et,stato:st});statoOk=true;return st;});
+    }).catch(function(){statoOk=false;return sc?sc.stato:null;});
   return Promise.all([a,b]).then(function(res){
     var dati=res[0],stato=res[1],out={};
     if(dati&&dati.giorni)Object.keys(dati.giorni).forEach(function(k){
@@ -383,7 +393,8 @@ function mealKeys(d){return MEALS.filter(function(m){return m[0]!=='durante'&&(d
 function turnoTxt(d){var t=d&&TURNI[d.turno];if(!t)return '';return d.turno==='riposo'?'Riposo':t.label;}
 function head(eyebrow,title){
   return '<div class="head"><div><div class="eyebrow">'+esc(eyebrow)+'</div><h1>'+esc(title)+'</h1></div>'+
-    '<div class="headtools"><button class="gbtn" data-a="refresh">'+ic(ICON.refresh,18)+' Aggiorna</button></div></div>';
+    '<div class="headtools">'+(lastUpd?'<span class="sm">'+(statoOk?'Aggiornato alle '+esc(lastUpd):'Ultime modifiche non raggiungibili, riprovo tra poco')+'</span>':'')+
+    '<button class="gbtn" data-a="refresh">'+ic(ICON.refresh,18)+' Aggiorna</button></div></div>';
 }
 function strip(cur){
   var t=today(),h='<div class="strip">';
@@ -535,7 +546,7 @@ document.addEventListener('click',function(e){
   else if(a==='refresh'){refresh(true);}
 });
 function refresh(manual){
-  return loadAll().then(function(d){days=d;render();if(manual)toast('Piano aggiornato');})
+  return loadAll().then(function(d){days=d;lastUpd=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});render();if(manual)toast(statoOk?'Piano aggiornato':'Non riesco a leggere le ultime modifiche: riprovo tra poco');})
     .catch(function(){render();if(manual)toast('Connessione assente: mostro l\'ultimo piano salvato');});
 }
 (function(){var lim=addDays(today(),-21);Object.keys(done).forEach(function(k){if(k.slice(0,10)<lim)delete done[k];});write(DONE_KEY,done);})();
@@ -544,6 +555,7 @@ if(cache&&cache.days){days=cache.days;if(cache.turni)TURNI=cache.turni;}
 render();
 refresh(false);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh(false);});
+setInterval(function(){if(!document.hidden)refresh(false);},60000);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw-cucina.js').catch(function(){});}
 
 })();
