@@ -347,7 +347,7 @@ function saveSoon(){clearTimeout(timer);timer=setTimeout(save,300);}
 /* Sincronizzazione tra dispositivi: lo stato sta in stato.json nel repository GitHub.
    Senza chiave si legge soltanto; con la chiave si legge e si scrive. */
 var GH={owner:'Giacomino-1',repo:'Piano',path:'stato.json',branch:'main',tokKey:'piano-gh-token'};
-var syncSha=null,syncTimer=null,syncBusy=false,syncDirty=false,syncMsg='';
+var syncEtag='',pullOk=false,syncSha=null,syncTimer=null,syncBusy=false,syncDirty=false,syncMsg='';
 function ghToken(){try{return localStorage.getItem(GH.tokKey)||'';}catch(e){return '';}}
 function b64enc(s){return btoa(unescape(encodeURIComponent(s)));}
 function b64dec(s){return decodeURIComponent(escape(atob(String(s).replace(/\s/g,''))));}
@@ -355,7 +355,8 @@ function hhmm(){return new Date().toLocaleTimeString('it-IT',{hour:'2-digit',min
 function ghFetch(method,body){
   var h={'Accept':'application/vnd.github+json'};
   var tk=ghToken();if(tk)h['Authorization']='Bearer '+tk;
-  var url='https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/contents/'+GH.path+(method==='GET'?'?ref='+GH.branch+'&t='+Date.now():'');
+  var url='https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/contents/'+GH.path+(method==='GET'?'?ref='+GH.branch:'');
+  if(method==='GET'&&syncEtag)h['If-None-Match']=syncEtag;
   var o={method:method,headers:h,cache:'no-store'};
   if(body){h['Content-Type']='application/json';o.body=JSON.stringify(body);}
   return fetch(url,o);
@@ -375,14 +376,17 @@ function mergeRemote(rm){
   return changed;
 }
 function syncPull(){
+  pullOk=false;
   return ghFetch('GET').then(function(r){
-    if(r.status===404){syncSha=null;return null;}
+    if(r.status===304){pullOk=true;return null;}
+    if(r.status===404){syncSha=null;pullOk=true;return null;}
     if(r.status===401)throw new Error('chiave non valida o scaduta');
     if(!r.ok)throw new Error('errore '+r.status);
+    syncEtag=r.headers.get('ETag')||'';
     return r.json();
   }).then(function(j){
     if(!j)return false;
-    syncSha=j.sha;
+    syncSha=j.sha;pullOk=true;
     return mergeRemote(JSON.parse(b64dec(j.content)));
   });
 }
@@ -420,7 +424,7 @@ function refreshAll(manual){
   syncBusy=true;
   syncPull().then(function(ch){if(ch){save(true);softRender();}syncMsg=ghToken()?'':'Solo lettura';})
     .catch(function(e){syncMsg='Lettura non riuscita: '+e.message;})
-    .then(function(){return loadRemote(false);})
+    .then(function(){if(pullOk)return loadRemote(false);})
     .then(function(){if(ghToken()&&syncDirty)return syncPush(false).then(function(){syncMsg='Sincronizzato alle '+hhmm();});})
     .catch(function(e){syncMsg='Scrittura non riuscita: '+e.message;})
     .then(function(){syncBusy=false;if(view==='impostazioni')render();if(manual)toast(syncMsg||'Aggiornato');});
