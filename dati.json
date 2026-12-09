@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-09-2",
+"versione": "2026-12-09-3",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -271,12 +271,12 @@
 "spuntino": "",
 "pre": "09:15:\nPane bianco 60 g\nMarmellata 30 g",
 "durante": "60-75 g di carboidrati in soluzione durante il nuoto",
-"pranzo": "12:30 · nel van, da portare:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
-"merenda": "17:30 · al lavoro, da portare:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
-"cena": "19:30 · in pausa al lavoro, da portare:\nPatate 400 g\n3 uova intere (sode)\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
+"pranzo": "Pranzo fuori:\nPunta su pasta o riso e una proteina, con verdura",
+"merenda": "17:00 · prima di entrare al lavoro:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
+"cena": "20:00 · in pausa al lavoro, da portare:\nPatate 400 g\n3 uova intere (sode)\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
 "prenanna": "22:30 · a casa:\nLatte 200 ml"
 },
-"note": "Nuoto a Terni, poi pranzo nel van e turno Secondo. Pranzo e cena partono venerdì nella borsa frigo: tenerli in frigo al lavoro sabato."
+"note": "Nuoto a Terni, pranzo fuori, turno 18-22. Da portare al lavoro solo la cena (parte venerdì in borsa frigo: tenerla in frigo al lavoro sabato)."
 }
 }
 }
