@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-08-3",
+"versione": "2026-12-09-1",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -164,14 +164,27 @@
 {
 "tipo": "Bici",
 "durata": 60,
-"note": "Rulli"
+"note": "Rulli, circa 700 kcal",
+"fatto": true
 },
 {
 "tipo": "Nuoto",
 "durata": 90,
-"note": "3700 m"
+"note": "3700 m, circa 950 kcal",
+"fatto": true
 }
-]
+],
+"note": "Consumo reale allenamenti: 1.650 kcal. Pasti dal pranzo in poi ritoccati (+190 kcal), totale circa 4.000 kcal.",
+"meals": {
+"colazione": "06:45:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 20 g\nBurro di arachidi 20 g",
+"spuntino": "15:30:\nPane 80 g\nProsciutto crudo sgrassato 50 g",
+"pranzo": "12:30 · a casa, subito dopo il nuoto:\nPasta 170 g\nTonno al naturale 100 g\nPomodorini\nOlio EVO 20 g\nFrutta 150 g",
+"pre": "09:20 · recupero e pre-nuoto:\nLatte 250 ml\nPane 60 g\nMarmellata 30 g",
+"durante": "Rulli 08:00: 45 g di carboidrati in soluzione. Nuoto 10:00: 60-75 g di carboidrati in soluzione",
+"merenda": "17:30:\nYogurt greco 170 g\nMiele 15 g\nFrutta 150 g",
+"cena": "19:30:\nRiso 120 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 15 g",
+"prenanna": "21:30:\nYogurt greco 170 g\nMandorle 20 g"
+}
 },
 "2026-12-10": {
 "turno": "mattina",
