@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-10-3",
+"versione": "2026-12-10-4",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -208,7 +208,7 @@
 "pre": "10:15:\nPane bianco 60 g\nMarmellata 30 g",
 "durante": "75 g di carboidrati in soluzione durante il nuoto (2 ore)",
 "pranzo": "13:30 · da portare al lavoro:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
-"merenda": "16:00 · al lavoro, prima dei pesi:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
+"merenda": "16:00 · prima dei pesi, dalle macchinette:\nCracker o grissini, oppure una barretta ai cereali\nSucco di frutta\n17:45 · dopo i pesi:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
 "cena": "19:30 · in pausa al lavoro, da portare:\nPatate 400 g\n3 uova intere\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
 "prenanna": "22:30 · a casa:\nLatte 200 ml"
 },
