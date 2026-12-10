@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-10-2",
+"versione": "2026-12-10-3",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -195,6 +195,11 @@
 "tipo": "Nuoto",
 "durata": 120,
 "note": "11:00-13:00 prima del lavoro (circa 3800 m)"
+},
+{
+"tipo": "Pesi",
+"durata": 45,
+"note": "Verso le 17, parte superiore e addome"
 }
 ],
 "meals": {
@@ -203,11 +208,11 @@
 "pre": "10:15:\nPane bianco 60 g\nMarmellata 30 g",
 "durante": "75 g di carboidrati in soluzione durante il nuoto (2 ore)",
 "pranzo": "13:30 · da portare al lavoro:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
-"merenda": "17:00 · da portare al lavoro:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
+"merenda": "16:00 · al lavoro, prima dei pesi:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
 "cena": "19:30 · in pausa al lavoro, da portare:\nPatate 400 g\n3 uova intere\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
 "prenanna": "22:30 · a casa:\nLatte 200 ml"
 },
-"note": "Cambio turno: Secondo. Nuoto 11-13 prima del lavoro, pesi saltati. Da portare al lavoro: pranzo, merenda e cena."
+"note": "Cambio turno: Secondo. Nuoto 11-13 prima del lavoro, pesi verso le 17. Da portare al lavoro: pranzo, merenda e cena."
 },
 "2026-12-11": {
 "turno": "pomeriggio",
@@ -225,7 +230,7 @@
 "spuntino": "",
 "pre": "10:15:\nBanana 150 g\nMiele 20 g",
 "durante": "40-60 g di carboidrati durante la corsa (11:00-12:20)",
-"pranzo": "Subito dopo la corsa, 12:30:\nFrutta 150 g\n13:30 · da portare al lavoro:\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g",
+"pranzo": "12:50 · a casa:\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
 "merenda": "17:00 · al lavoro, da portare:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
 "cena": "19:30 · in pausa al lavoro, da portare:\nRiso 120 g\nSpigola 180 g\nVerdure 200 g\nOlio EVO 20 g",
 "prenanna": "22:15 · nel van:\nYogurt bianco 150 g\nNoci 15 g"
