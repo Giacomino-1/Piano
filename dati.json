@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-09-3",
+"versione": "2026-12-10-1",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -222,11 +222,11 @@
 ],
 "meals": {
 "colazione": "08:00:\nLatte 250 ml\nPane tostato 120 g\nMarmellata 40 g\n2 uova intere",
-"spuntino": "10:00:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
+"spuntino": "",
 "pre": "11:15:\nBanana 150 g\nMiele 20 g",
 "durante": "40-60 g di carboidrati durante la corsa",
 "pranzo": "13:40 · da portare al lavoro:\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
-"merenda": "",
+"merenda": "17:00 · al lavoro, da portare:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
 "cena": "19:30 · in pausa al lavoro, da portare:\nRiso 120 g\nSpigola 180 g\nVerdure 200 g\nOlio EVO 20 g",
 "prenanna": "22:15 · nel van:\nYogurt bianco 150 g\nNoci 15 g"
 },
