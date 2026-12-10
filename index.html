@@ -366,7 +366,15 @@ function mergeRemote(rm){
   if(!rm||typeof rm!=='object'||!rm.days)return false;
   Object.keys(rm.days).forEach(function(k){
     var r=rm.days[k],l=state.days[k];
-    if(!l||(r.t||0)>(l.t||0)){state.days[k]=r;changed=true;}
+    if(!l||(r.t||0)>(l.t||0)){
+      /* le spunte fatte su questo dispositivo restano anche quando arriva la versione nuova del giorno */
+      if(l){
+        r.done=Object.assign({},l.done||{},r.done||{});
+        var lf={};(l.workouts||[]).forEach(function(w){if(w.fatto)lf[w.id]=true;});
+        (r.workouts||[]).forEach(function(w){if(lf[w.id])w.fatto=true;});
+      }
+      state.days[k]=r;changed=true;
+    }
     else if((l.t||0)>(r.t||0))syncDirty=true;
   });
   Object.keys(state.days).forEach(function(k){if(!rm.days[k])syncDirty=true;});
@@ -375,8 +383,26 @@ function mergeRemote(rm){
   if(rm.remoteV&&String(rm.remoteV)>String(state.remoteV||'')){state.remoteV=String(rm.remoteV);changed=true;}
   return changed;
 }
+/* Copia di stato.json pubblicata dal sito stesso (GitHub Pages): nessun limite di letture e nessuna chiave.
+   Si usa quando la lettura da GitHub non riesce (chiave scaduta, limite di 60 letture/ora, rete). */
+function pagesPull(){
+  if(location.protocol==='file:')return Promise.resolve(false);
+  return fetch('stato.json?t='+Date.now(),{cache:'no-store'}).then(function(r){
+    if(r.status===404){pullOk=true;return null;}
+    if(!r.ok)throw new Error('errore '+r.status);
+    return r.json();
+  }).then(function(j){if(!j)return false;pullOk=true;return mergeRemote(j);});
+}
 function syncPull(){
   pullOk=false;
+  return apiPull().catch(function(err){
+    return pagesPull().catch(function(){return false;}).then(function(ch){
+      if(ch){save(true);softRender();}
+      throw err;
+    });
+  });
+}
+function apiPull(){
   return ghFetch('GET').then(function(r){
     if(r.status===304){pullOk=true;return null;}
     if(r.status===404){syncSha=null;pullOk=true;return null;}
