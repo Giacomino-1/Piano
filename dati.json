@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-10-4",
+"versione": "2026-12-11-1",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -245,20 +245,20 @@
 "id": "mxg1qr21h2w0",
 "tipo": "Bici",
 "durata": 165,
-"note": "14:15-17:00 Z2-Z3, partenza dal lavoro. Porta le luci"
+"note": "13:15-16:00 Z2-Z3, partenza dal lavoro (esce alle 12). Rientro con la luce, porta comunque le luci"
 }
 ],
 "meals": {
 "colazione": "05:15 · nel van:\nPane 120 g (o fette biscottate 90 g)\nMarmellata 40 g\nLatte 250 ml\nYogurt greco 150 g\nBanana 150 g",
-"spuntino": "09:30 · al lavoro:\nPane 80 g\nBresaola 50 g",
-"pranzo": "12:30 · da portare al lavoro:\nRiso basmati 150 g\nPollo 120 g\nZucchine 100 g\nOlio EVO 10 g",
-"pre": "14:00 · uscendo dal lavoro:\nUna banana piccola o 2 fette biscottate con miele",
+"spuntino": "09:00 · al lavoro:\nPane 80 g\nBresaola 50 g",
+"pranzo": "11:30 · al lavoro, prima di uscire:\nRiso basmati 150 g\nPollo 120 g\nZucchine 100 g\nOlio EVO 10 g",
+"pre": "12:45 · prima di partire:\nUna banana piccola o 2 fette biscottate con miele",
 "durante": "165-180 g di carboidrati in 2h45 (circa 60 g/h): 2 borracce da 750 ml con 45 g ciascuna di malto/fruttosio e sali, più 3 gel da 25-30 g o barrette",
-"merenda": "17:15 · recupero nel van:\nLatte 250 ml\nBanana 120 g\nMiele 20 g",
+"merenda": "16:15 · recupero nel van:\nLatte 250 ml\nBanana 120 g\nMiele 20 g",
 "cena": "20:00 · cena squadra a Terni (fuori casa):\nPasta o riso, una proteina e verdura. Leggero con fritti e alcol",
 "prenanna": "Nel van, solo se hai ancora fame:\nYogurt greco 150 g\nNoci 20 g"
 },
-"note": "Dorme nel van fuori dal lavoro. Dopo la cena di squadra dorme nel van a Terni."
+"note": "Esce dal lavoro alle 12. Dorme nel van fuori dal lavoro. Dopo la cena di squadra dorme nel van a Terni."
 },
 "2026-12-13": {
 "turno": "pomeriggio",
