@@ -389,7 +389,7 @@ function loadAll(){
     var dati=res[0],stato=res[1],out={};
     if(dati&&dati.giorni)Object.keys(dati.giorni).forEach(function(k){
       var g=dati.giorni[k]||{};
-      out[k]={turno:g.turno||'',menu:g.menu||'',workouts:g.workouts||[],meals:{},note:g.note||''};
+      out[k]={turno:g.turno||'',turnoDa:g.turnoDa||'',turnoA:g.turnoA||'',menu:g.menu||'',workouts:g.workouts||[],meals:{},note:g.note||''};
       if(g.menu&&PIANO[g.menu])MEALS.forEach(function(m){out[k].meals[m[0]]=PIANO[g.menu].meals[m[0]]||'';});
       if(g.meals)Object.keys(g.meals).forEach(function(m){out[k].meals[m]=g.meals[m];});
       if(dati.turni&&dati.turni[g.turno])TURNI[g.turno]=dati.turni[g.turno];
@@ -398,7 +398,7 @@ function loadAll(){
       Object.keys(stato.days).forEach(function(k){
         var d=stato.days[k];if(!d)return;
         var has=d.meals&&MEALS.some(function(m){return (d.meals[m[0]]||'').trim();});
-        out[k]={turno:d.turno||(out[k]&&out[k].turno)||'',menu:d.menu||'',workouts:d.workouts||[],note:d.note||'',
+        out[k]={turno:d.turno||(out[k]&&out[k].turno)||'',turnoDa:d.turnoDa||'',turnoA:d.turnoA||'',menu:d.menu||'',workouts:d.workouts||[],note:d.note||'',
           meals:has?d.meals:(out[k]?out[k].meals:{})};
       });
       if(stato.turni)Object.keys(stato.turni).forEach(function(t){TURNI[t]=stato.turni[t];});
@@ -458,6 +458,7 @@ function ring(dn,total,color){
 function menuName(d){return d&&d.menu&&PIANO[d.menu]?PIANO[d.menu].nome:'';}
 function hasMeals(d){return !!(d&&d.meals&&MEALS.some(function(m){return (d.meals[m[0]]||'').trim();}));}
 function mealKeys(d){return MEALS.filter(function(m){return m[0]!=='durante'&&(d.meals[m[0]]||'').trim();});}
+function orarioTxt(d){if(!d||!TURNI[d.turno]||d.turno==='riposo')return '';return d.turnoDa&&d.turnoA?d.turnoDa+'–'+d.turnoA:(TURNI[d.turno].orario||'');}
 function turnoTxt(d){var t=d&&TURNI[d.turno];if(!t)return '';return d.turno==='riposo'?'Riposo':t.label;}
 function head(eyebrow,title){
   return '<div class="head"><div><div class="eyebrow">'+esc(eyebrow)+'</div><h1>'+esc(title)+'</h1></div>'+
@@ -487,7 +488,7 @@ function dayView(date,eyebrow){
   var mk=hasMeals(d)?mealKeys(d):[], nd=mk.filter(function(m){return done[date+':'+m[0]];}).length;
   h+='<div class="tiles">'+
     '<div class="tile" style="--c:'+tc+'"><div class="bub">'+ic(ICON.clock,24)+'</div><div class="grow"><div class="lbl">Turno di lavoro</div>'+
-      '<div class="val">'+(t?esc(d.turno==='riposo'?'Riposo':t.label):'Non indicato')+'</div><div class="sub">'+(t&&t.orario?esc(t.orario):d&&d.turno==='riposo'?'A casa tutto il giorno':'&nbsp;')+'</div></div></div>'+
+      '<div class="val">'+(t?esc(d.turno==='riposo'?'Riposo':t.label):'Non indicato')+'</div><div class="sub">'+(t&&orarioTxt(d)?esc(orarioTxt(d)):d&&d.turno==='riposo'?'A casa tutto il giorno':'&nbsp;')+'</div></div></div>'+
     '<div class="tile" style="--c:'+col(ws.length?TIPO_COL[ws[0].tipo]:'gray')+'"><div class="bub">'+ic(ICON.pulse,24)+'</div><div class="grow"><div class="lbl">Allenamento</div>'+
       '<div class="val">'+(ws.length?esc(ws.map(function(w){return w.tipo;}).join(' + ')):'Nessuno')+'</div><div class="sub">'+(mins?(mins>=60?Math.floor(mins/60)+' h '+(mins%60?mins%60+' min':''):mins+' min'):'&nbsp;')+'</div></div></div>'+
     '<div class="tile">'+ring(nd,mk.length,'var(--green)')+'<div class="grow"><div class="lbl">Pasti preparati</div>'+
@@ -525,7 +526,7 @@ function weekView(){
     var k=addDays(t,i), d=days[k], ok=!!done[k+':pranzo'], pr=hasMeals(d)?lines(d.meals.pranzo):null;
     var tt=d&&TURNI[d.turno];
     h+='<button class="wc'+(i===0?' on':'')+'" data-a="open" data-d="'+k+'"><div class="dn"><span>'+esc(i===0?'Oggi':fmtWd(k))+'</span>'+
-      (tt?'<span class="pill" style="--c:'+col(TURNO_COL[d.turno])+'">'+esc(turnoTxt(d))+(tt.orario?' '+esc(tt.orario):'')+'</span>':'')+'</div>'+
+      (tt?'<span class="pill" style="--c:'+col(TURNO_COL[d.turno])+'">'+esc(turnoTxt(d))+(orarioTxt(d)?' '+esc(orarioTxt(d)):'')+'</span>':'')+'</div>'+
       ((d&&d.workouts||[]).map(function(w){return '<div class="wl" style="--c:'+col(TIPO_COL[w.tipo])+'">'+ic(ICON.pulse,16)+esc(w.tipo)+(w.durata?' · '+esc(w.durata)+' min':'')+'</div>';}).join(''))+
       (pr?'<div class="wp'+(ok?' d':'')+'"><b>Pranzo'+(ok?' ✓':'')+'</b><br>'+esc(pr.items.map(function(x){return x.sub?x.n+':':x.n+(x.q?' '+x.q:'');}).join(' · ').replace(/: · /g,': '))+'</div>'
          :'<div class="wm">Menu non ancora caricato</div>')+'</button>';

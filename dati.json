@@ -116,7 +116,8 @@
 "tipo": "Bici",
 "durata": 111,
 "note": "Strada, 46,5 km, 569 m D+",
-"fatto": true
+"fatto": true,
+"ora": "10:00"
 }
 ],
 "meals": {
@@ -138,7 +139,8 @@
 "tipo": "Corsa",
 "durata": 70,
 "note": "4x1500 Z3, 15,5 km",
-"fatto": true
+"fatto": true,
+"ora": "11:30"
 },
 {
 "tipo": "Pesi",
@@ -165,13 +167,15 @@
 "tipo": "Bici",
 "durata": 60,
 "note": "Rulli, circa 700 kcal",
-"fatto": true
+"fatto": true,
+"ora": "08:00"
 },
 {
 "tipo": "Nuoto",
 "durata": 90,
 "note": "3700 m, circa 950 kcal",
-"fatto": true
+"fatto": true,
+"ora": "10:00"
 }
 ],
 "note": "Consumo reale allenamenti: 1.650 kcal. Pasti dal pranzo in poi ritoccati (+190 kcal), totale circa 4.000 kcal.",
@@ -194,12 +198,14 @@
 "id": "mxg1qr21ekx6",
 "tipo": "Nuoto",
 "durata": 120,
-"note": "11:00-13:00 prima del lavoro (circa 3800 m)"
+"note": "11:00-13:00 prima del lavoro (circa 3800 m)",
+"ora": "11:00"
 },
 {
 "tipo": "Pesi",
 "durata": 45,
-"note": "Verso le 17, parte superiore e addome"
+"note": "Verso le 17, parte superiore e addome",
+"ora": "17:00"
 }
 ],
 "meals": {
@@ -222,7 +228,8 @@
 "id": "mxg1qr218jy3",
 "tipo": "Corsa",
 "durata": 80,
-"note": "11:00-12:20 (collinare progressivo, circa 14 km)"
+"note": "11:00-12:20 (collinare progressivo, circa 14 km)",
+"ora": "11:00"
 }
 ],
 "meals": {
@@ -245,7 +252,8 @@
 "id": "mxg1qr21h2w0",
 "tipo": "Bici",
 "durata": 165,
-"note": "13:15-16:00 Z2-Z3, partenza dal lavoro (esce alle 12). Rientro con la luce, porta comunque le luci"
+"note": "13:15-16:00 Z2-Z3, partenza dal lavoro (esce alle 12). Rientro con la luce, porta comunque le luci",
+"ora": "13:15"
 }
 ],
 "meals": {
@@ -258,7 +266,9 @@
 "cena": "20:00 · cena squadra a Terni (fuori casa):\nPasta o riso, una proteina e verdura. Leggero con fritti e alcol",
 "prenanna": "Nel van, solo se hai ancora fame:\nYogurt greco 150 g\nNoci 20 g"
 },
-"note": "Esce dal lavoro alle 12. Dorme nel van fuori dal lavoro. Dopo la cena di squadra dorme nel van a Terni."
+"note": "Esce dal lavoro alle 12. Dorme nel van fuori dal lavoro. Dopo la cena di squadra dorme nel van a Terni.",
+"turnoDa": "06:00",
+"turnoA": "12:00"
 },
 "2026-12-13": {
 "turno": "pomeriggio",
@@ -268,7 +278,8 @@
 "id": "mxg1qr21rv2a",
 "tipo": "Nuoto",
 "durata": 120,
-"note": "10:00-12:00 a Terni (circa 3700 m)"
+"note": "10:00-12:00 a Terni (circa 3700 m)",
+"ora": "10:00"
 }
 ],
 "meals": {
@@ -281,7 +292,9 @@
 "cena": "20:00 · in pausa al lavoro, da portare:\nPatate 400 g\n3 uova intere (sode)\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
 "prenanna": "22:30 · a casa:\nLatte 200 ml"
 },
-"note": "Nuoto a Terni, pranzo fuori, turno 18-22. Da portare al lavoro solo la cena (parte venerdì in borsa frigo: tenerla in frigo al lavoro sabato)."
+"note": "Nuoto a Terni, pranzo fuori, turno 18-22. Da portare al lavoro solo la cena (parte venerdì in borsa frigo: tenerla in frigo al lavoro sabato).",
+"turnoDa": "18:00",
+"turnoA": "22:00"
 }
 }
 }
