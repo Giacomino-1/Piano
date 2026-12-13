@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-12-1",
+"versione": "2026-12-13-1",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -298,29 +298,6 @@
 },
 "2026-12-14": {
 "turno": "pomeriggio",
-"menu": "ven",
-"workouts": [
-{
-"tipo": "Nuoto",
-"durata": 82,
-"note": "3900 m, 10:00-11:20",
-"ora": "10:00"
-}
-],
-"meals": {
-"colazione": "07:45:\nLatte 250 ml\nAvena 80 g\nMiele 20 g\nBanana 120 g\nMandorle 15 g",
-"spuntino": "",
-"pre": "09:15:\nPane bianco 60 g\nMarmellata 30 g",
-"durante": "75 g di carboidrati in soluzione durante il nuoto (circa 80′)",
-"pranzo": "12:30 · a casa, dopo il nuoto:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
-"merenda": "17:00 · al lavoro, da portare:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
-"cena": "19:30 · in pausa al lavoro, da portare:\nPatate 400 g\n3 uova intere (sode)\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
-"prenanna": "22:30 · a casa:\nLatte 200 ml"
-},
-"note": "Turno Secondo. Nuoto 10-11:20. Da portare al lavoro: merenda e cena."
-},
-"2026-12-15": {
-"turno": "pomeriggio",
 "menu": "dom",
 "workouts": [
 {
@@ -348,28 +325,51 @@
 },
 "note": "Turno Secondo. Corsa 12-13:10, pesi verso le 17. Da portare al lavoro: pranzo, merenda e cena."
 },
-"2026-12-16": {
+"2026-12-15": {
 "turno": "riposo",
+"menu": "ven",
+"workouts": [
+{
+"tipo": "Nuoto",
+"durata": 82,
+"note": "3900 m, 10:00-11:20",
+"ora": "10:00"
+}
+],
+"meals": {
+"colazione": "07:45:\nLatte 250 ml\nAvena 80 g\nMiele 20 g\nBanana 120 g\nMandorle 15 g",
+"spuntino": "",
+"pre": "09:15:\nPane bianco 60 g\nMarmellata 30 g",
+"durante": "75 g di carboidrati in soluzione durante il nuoto (circa 80′)",
+"pranzo": "12:30 · a casa, dopo il nuoto:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
+"merenda": "16:30:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
+"cena": "20:00:\nPatate 400 g\n3 uova intere\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
+"prenanna": "22:00:\nLatte 200 ml"
+},
+"note": "Niente turno. Nuoto 10-11:20."
+},
+"2026-12-16": {
+"turno": "mattina",
 "menu": "mer",
 "workouts": [
 {
 "tipo": "Bici",
 "durata": 66,
-"note": "Rulli: 10′ Z3, 4′ Z4, 1′ Z5",
-"ora": "09:30"
+"note": "Rulli: 10′ Z3, 4′ Z4, 1′ Z5 (dopo il turno)",
+"ora": "14:30"
 }
 ],
 "meals": {
-"colazione": "07:30:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 20 g\nBurro di arachidi 20 g",
-"pre": "09:00:\nPane 60 g\nMarmellata 30 g",
-"durante": "60 g di carboidrati durante i rulli",
-"spuntino": "11:00 · recupero dopo i rulli:\nPane 80 g\nProsciutto crudo sgrassato 50 g",
-"pranzo": "13:30:\nPasta 130 g\nTonno al naturale sgocciolato 100 g\nPomodorini\nOlio EVO 20 g",
+"colazione": "05:15 · a casa:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 20 g\nBurro di arachidi 20 g",
+"pre": "13:45 · prima di uscire dal lavoro, da portare:\nPane 60 g\nMarmellata 30 g",
+"durante": "60 g di carboidrati durante i rulli (14:30-15:40)",
+"spuntino": "09:30 · al lavoro, da portare:\nPane 80 g\nProsciutto crudo sgrassato 50 g",
+"pranzo": "12:00 · al lavoro, da portare:\nPasta 130 g\nTonno al naturale sgocciolato 100 g\nPomodorini\nOlio EVO 20 g",
 "merenda": "",
-"cena": "20:00:\nRiso 100 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 15 g",
-"prenanna": "22:30:\nYogurt greco 170 g\nMandorle 20 g"
+"cena": "19:30:\nRiso 100 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 15 g",
+"prenanna": "22:00:\nYogurt greco 170 g\nMandorle 20 g"
 },
-"note": "Niente turno. Rulli 9:30-10:40. Menu \"Palestra + ciclismo\" del piano (non c'è un menu per la sola bici)."
+"note": "Turno Primo (6-14). Rulli alle 14:30, appena a casa. Da portare al lavoro: spuntino, pranzo e pre-rulli."
 },
 "2026-12-17": {
 "turno": "mattina",
