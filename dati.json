@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-14-1",
+"versione": "2026-12-14-2",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -380,48 +380,48 @@
 "durata": 68,
 "note": "Fartlek, 14,8 km, dopo il turno",
 "ora": "15:00"
+},
+{
+"tipo": "Pesi",
+"durata": 45,
+"note": "Parte superiore, dopo la corsa",
+"ora": "17:00"
 }
 ],
 "meals": {
 "colazione": "05:15 · a casa:\nPane tostato 120 g\nMarmellata 40 g",
 "spuntino": "09:00 · al lavoro, da portare:\nYogurt greco 170 g\nBanana 150 g\nMandorle 20 g",
-"merenda": "11:30 · al lavoro, da portare:\nYogurt bianco 150 g\nCereali 50 g\nNoci 20 g",
+"merenda": "16:15 · recupero dopo la corsa, prima dei pesi:\nFrutta 150 g\nYogurt bianco 150 g\nCereali 50 g\nNoci 20 g",
 "pre": "14:15 · a casa:\nPane bianco 60 g\nMiele 25 g",
 "durante": "45 g di carboidrati durante la corsa (15:00-16:10)",
-"pranzo": "16:30 · a casa, dopo la corsa:\nRiso basmati 150 g\nPollo 150 g\nZucchine 200 g\nOlio EVO 20 g\nFrutta 150 g",
-"cena": "20:00:\nPasta 100 g\nOrata 180 g\nVerdure 200 g\nOlio EVO 20 g",
+"pranzo": "11:30 · al lavoro, da portare:\nRiso basmati 150 g\nPollo 150 g\nZucchine 200 g\nOlio EVO 20 g",
+"cena": "19:30 · dopo i pesi:\nPasta 100 g\nOrata 180 g\nVerdure 200 g\nOlio EVO 20 g\nPane 60 g",
 "prenanna": "22:00:\nLatte 200 ml"
 },
-"note": "Turno 6-14. Fartlek alle 15. Da portare al lavoro: spuntino e merenda. Pranzo dopo la corsa."
+"note": "Turno 6-14. Fartlek alle 15, pesi alle 17. Da portare al lavoro: spuntino e pranzo."
 },
 "2026-12-18": {
 "turno": "notte",
-"menu": "nuopesi",
+"menu": "ven",
 "workouts": [
 {
 "tipo": "Nuoto",
 "durata": 80,
 "note": "3900 m, 10:00-11:20",
 "ora": "10:00"
-},
-{
-"tipo": "Pesi",
-"durata": 45,
-"note": "Parte superiore, prima del turno",
-"ora": "17:00"
 }
 ],
 "meals": {
-"colazione": "07:45:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 20 g\nBurro di arachidi 20 g",
+"colazione": "07:45:\nLatte 250 ml\nAvena 80 g\nMiele 20 g\nBanana 120 g\nMandorle 15 g",
 "spuntino": "",
-"pre": "09:15:\nPane 60 g\nMarmellata 30 g",
+"pre": "09:15:\nPane bianco 60 g\nMarmellata 30 g",
 "durante": "75 g di carboidrati in soluzione durante il nuoto (circa 80′)",
-"pranzo": "12:30 · a casa, dopo il nuoto:\nPasta 130 g\nTonno al naturale sgocciolato 100 g\nPomodorini\nOlio EVO 20 g",
-"merenda": "16:15 · prima dei pesi:\nPane 80 g\nProsciutto crudo sgrassato 50 g",
-"cena": "21:00 · in pausa al lavoro, da portare:\nRiso 100 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 15 g",
-"prenanna": "02:00 · al lavoro di notte, da portare:\nYogurt greco 170 g\nMandorle 20 g"
+"pranzo": "12:30 · a casa, dopo il nuoto:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
+"merenda": "17:00 · prima del turno:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
+"cena": "21:00 · in pausa al lavoro, da portare:\nPatate 400 g\n3 uova intere (sode)\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
+"prenanna": "02:00 · al lavoro di notte, da portare:\nLatte 200 ml"
 },
-"note": "Nuoto 10-11:20, pesi alle 17, turno di notte 18-06. Se riesci, riposa nel primo pomeriggio. Da portare al lavoro: cena e lo yogurt della notte.",
+"note": "Nuoto 10-11:20, turno di notte 18-06. Se riesci, riposa nel primo pomeriggio. Da portare al lavoro: cena e latte per la notte.",
 "turnoDa": "18:00",
 "turnoA": "06:00"
 },
