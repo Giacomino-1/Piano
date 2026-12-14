@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-14-4",
+"versione": "2026-12-14-5",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -331,7 +331,7 @@
 }
 ],
 "meals": {
-"colazione": "07:45:\nLatte 250 ml\nAvena 80 g\nMiele 20 g\nBanana 120 g\nMandorle 15 g",
+"colazione": "07:45:\nLatte 250 ml\nPane 100 g (al posto dell'avena)\nMiele 20 g\nBiscotti Oro Saiwa 35 g, circa 6 (al posto della banana)\nMandorle 15 g",
 "spuntino": "",
 "pre": "09:15:\nPane bianco 60 g\nMarmellata 30 g",
 "durante": "75 g di carboidrati in soluzione durante il nuoto (circa 80′)",
