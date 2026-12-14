@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-14-3",
+"versione": "2026-12-14-4",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -366,33 +366,33 @@
 "note": "Turno Primo (6-14). Rulli alle 15. Da portare al lavoro: spuntino e pranzo."
 },
 "2026-12-17": {
-"turno": "mattina",
+"turno": "pomeriggio",
 "menu": "gio",
 "workouts": [
 {
 "tipo": "Corsa",
 "durata": 68,
-"note": "Fartlek, 14,8 km, dopo il turno",
-"ora": "15:00"
+"note": "Fartlek, 14,8 km, prima del lavoro",
+"ora": "11:00"
 },
 {
 "tipo": "Pesi",
 "durata": 45,
-"note": "Parte superiore, dopo la corsa",
+"note": "Parte superiore, verso le 17 al lavoro",
 "ora": "17:00"
 }
 ],
 "meals": {
-"colazione": "05:15 · a casa:\nPane tostato 120 g\nMarmellata 40 g",
-"spuntino": "09:00 · al lavoro, da portare:\nYogurt greco 170 g\nBanana 150 g\nMandorle 20 g",
-"merenda": "16:15 · recupero dopo la corsa, prima dei pesi:\nFrutta 150 g\nYogurt bianco 150 g\nCereali 50 g\nNoci 20 g",
-"pre": "14:15 · a casa:\nPane bianco 60 g\nMiele 25 g",
-"durante": "45 g di carboidrati durante la corsa (15:00-16:10)",
-"pranzo": "11:30 · al lavoro, da portare:\nRiso basmati 150 g\nPollo 150 g\nZucchine 200 g\nOlio EVO 20 g",
-"cena": "19:30 · dopo i pesi:\nPasta 100 g\nOrata 180 g\nVerdure 200 g\nOlio EVO 20 g\nPane 60 g",
-"prenanna": "22:00:\nLatte 200 ml"
+"colazione": "08:00:\nPane tostato 120 g\nMarmellata 40 g\nYogurt greco 170 g\nBanana 150 g\nMandorle 20 g",
+"spuntino": "",
+"merenda": "16:15 · al lavoro, prima dei pesi, da portare:\nYogurt bianco 150 g\nCereali 50 g\nNoci 20 g",
+"pre": "10:15:\nPane bianco 60 g\nMiele 25 g",
+"durante": "45 g di carboidrati durante la corsa (11:00-12:10)",
+"pranzo": "12:45 · a casa, dopo la corsa:\nRiso basmati 150 g\nPollo 150 g\nZucchine 200 g\nOlio EVO 20 g\nFrutta 150 g",
+"cena": "19:30 · dopo i pesi, in pausa al lavoro, da portare:\nPasta 100 g\nOrata 180 g\nVerdure 200 g\nOlio EVO 20 g\nPane 60 g",
+"prenanna": "22:30 · a casa:\nLatte 200 ml"
 },
-"note": "Turno 6-14. Fartlek alle 15, pesi alle 17. Da portare al lavoro: spuntino e pranzo."
+"note": "Turno Secondo. Fartlek alle 11, pesi verso le 17. Da portare al lavoro: merenda e cena."
 },
 "2026-12-18": {
 "turno": "notte",
