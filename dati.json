@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-14-2",
+"versione": "2026-12-14-3",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -305,12 +305,6 @@
 "durata": 70,
 "note": "Medio progressivo, 14,7 km",
 "ora": "11:00"
-},
-{
-"tipo": "Pesi",
-"durata": 45,
-"note": "Parte superiore, verso le 17 al lavoro",
-"ora": "17:00"
 }
 ],
 "meals": {
@@ -320,10 +314,10 @@
 "durante": "50 g di carboidrati durante la corsa (11:00-12:10)",
 "pranzo": "12:45 · a casa, dopo la corsa:\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
 "merenda": "16:15 · al lavoro, prima dei pesi, da portare:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
-"cena": "19:30 · dopo i pesi, in pausa al lavoro, da portare:\nRiso 120 g\nSpigola 180 g\nVerdure 200 g\nOlio EVO 20 g\nPane 60 g",
+"cena": "19:30 · in pausa al lavoro, da portare:\nRiso 120 g\nSpigola 180 g\nVerdure 200 g\nOlio EVO 20 g",
 "prenanna": "22:30 · a casa:\nYogurt bianco 150 g\nNoci 15 g"
 },
-"note": "Turno Secondo. Corsa 11-12:10, pesi verso le 17. Da portare al lavoro: merenda e cena."
+"note": "Turno Secondo. Corsa 11-12:10, pesi saltati (tolto il pane extra a cena)."
 },
 "2026-12-15": {
 "turno": "riposo",
