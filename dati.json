@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-16-2",
+"versione": "2026-12-17-1",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -383,7 +383,7 @@
 }
 ],
 "meals": {
-"colazione": "08:00:\nPane tostato 120 g\nMarmellata 40 g\nYogurt greco 170 g\nBanana 150 g\nMandorle 20 g",
+"colazione": "08:00 · pancake proteico:\nImpasto:\nFiocchi o farina d'avena 100 g (oppure farina 90 g)\n1 uovo intero\nAlbumi 100 g\nBanana 150 g schiacciata (oppure 6 Oro Saiwa sbriciolati)\nCondimento:\nYogurt greco 100 g\nMarmellata 40 g",
 "spuntino": "",
 "merenda": "16:15 · al lavoro, prima dei pesi, da portare:\nYogurt bianco 150 g\nCereali 50 g\nNoci 20 g",
 "pre": "10:15:\nPane bianco 60 g\nMiele 25 g",
