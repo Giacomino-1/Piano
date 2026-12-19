@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-19-1",
+"versione": "2026-12-19-2",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -427,20 +427,27 @@
 "tipo": "Corsa",
 "durata": 74,
 "note": "Lungo aerobico, 16 km",
-"ora": "10:45"
+"ora": "10:45",
+"fatto": true
+},
+{
+"tipo": "Bici",
+"durata": 90,
+"note": "Molto easy con gli amici",
+"ora": "15:00"
 }
 ],
 "meals": {
 "colazione": "07:00 · appena a casa:\nLatte 250 ml\nPane tostato 120 g\nMarmellata 40 g\n2 uova intere",
 "spuntino": "",
 "pre": "10:00:\nBanana 150 g\nMiele 20 g",
-"durante": "40-50 g di carboidrati durante la corsa (10:45-12:00)",
-"pranzo": "12:45:\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
-"merenda": "16:30:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
+"durante": "Corsa: gel da 45 g (fatto). Bici 15:00-16:30: 30-40 g di carboidrati (1 borraccia o 1 gel)",
+"pranzo": "12:30 · a casa:\nMela (subito dopo la corsa, al posto della frutta)\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g",
+"merenda": "16:45 · dopo la bici:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g\nBanana 120 g oppure miele 20 g",
 "cena": "20:00:\nRiso 120 g\nSpigola 180 g\nVerdure 200 g\nOlio EVO 20 g",
 "prenanna": "22:00:\nYogurt bianco 150 g\nNoci 15 g"
 },
-"note": "Esci dalla notte alle 6. Lungo di corsa verso le 10:45 (scambiato con la bici di domenica). Nel pomeriggio riposa."
+"note": "Fuori dalla notte. Lungo di corsa fatto, bici molto easy alle 15 con gli amici."
 },
 "2026-12-20": {
 "turno": "pomeriggio",
