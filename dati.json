@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-17-2",
+"versione": "2026-12-19-1",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -421,49 +421,49 @@
 },
 "2026-12-19": {
 "turno": "riposo",
-"menu": "sab",
-"workouts": [
-{
-"tipo": "Bici",
-"durata": 145,
-"note": "Outdoor: 3x10′ Z3 in salita 4-6%",
-"ora": "10:00"
-}
-],
-"meals": {
-"colazione": "06:30 · appena a casa dalla notte:\nLatte 250 ml\nBanana 150 g\n09:00 · prima di partire:\nPane tostato 120 g\nMarmellata 40 g\nYogurt greco 150 g",
-"spuntino": "16:30:\nPane 80 g\nBresaola 50 g",
-"pre": "",
-"durante": "150-180 g di carboidrati in tutto (60-75 g all'ora per 2h25): 2 borracce da 750 ml con 45 g ciascuna + 2-3 gel da 30 g (maltodestrine/fruttosio circa 1:0,8). Bere 500-800 ml all'ora",
-"merenda": "12:45 · recupero immediato:\nLatte 250 ml\nBanana 120 g\nMiele 20 g",
-"pranzo": "13:30:\nRiso basmati 140 g\nPollo 120 g\nZucchine 100 g\nOlio EVO 10 g",
-"cena": "20:00:\nPasta 130 g\nSalmone 180 g\nVerdure 200 g\nOlio EVO 20 g",
-"prenanna": "22:00:\nYogurt greco 150 g\nNoci 20 g"
-},
-"note": "Esci dalla notte alle 6. Bici 10-12:30: dormi qualche ora prima e, se sei troppo stanco, accorciala o fai solo le salite in Z2."
-},
-"2026-12-20": {
-"turno": "pomeriggio",
 "menu": "dom",
 "workouts": [
 {
 "tipo": "Corsa",
 "durata": 74,
 "note": "Lungo aerobico, 16 km",
-"ora": "12:00"
+"ora": "10:45"
 }
 ],
 "meals": {
-"colazione": "08:30:\nLatte 250 ml\nPane tostato 120 g\nMarmellata 40 g\n2 uova intere",
+"colazione": "07:00 · appena a casa:\nLatte 250 ml\nPane tostato 120 g\nMarmellata 40 g\n2 uova intere",
 "spuntino": "",
-"pre": "11:00:\nBanana 150 g\nMiele 20 g",
-"durante": "40-50 g di carboidrati durante la corsa (12:00-13:15)",
-"pranzo": "13:45 · da portare al lavoro (o a casa se fai in tempo):\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
-"merenda": "17:00 · al lavoro, da portare:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
-"cena": "19:30 · in pausa al lavoro, da portare:\nRiso 120 g\nSpigola 180 g\nVerdure 200 g\nOlio EVO 20 g",
-"prenanna": "22:30 · a casa:\nYogurt bianco 150 g\nNoci 15 g"
+"pre": "10:00:\nBanana 150 g\nMiele 20 g",
+"durante": "40-50 g di carboidrati durante la corsa (10:45-12:00)",
+"pranzo": "12:45:\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
+"merenda": "16:30:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
+"cena": "20:00:\nRiso 120 g\nSpigola 180 g\nVerdure 200 g\nOlio EVO 20 g",
+"prenanna": "22:00:\nYogurt bianco 150 g\nNoci 15 g"
 },
-"note": "Turno Secondo. Lungo 12-13:15 (scambiato con il sabato). Da portare al lavoro: pranzo, merenda e cena."
+"note": "Esci dalla notte alle 6. Lungo di corsa verso le 10:45 (scambiato con la bici di domenica). Nel pomeriggio riposa."
+},
+"2026-12-20": {
+"turno": "pomeriggio",
+"menu": "sab",
+"workouts": [
+{
+"tipo": "Bici",
+"durata": 140,
+"note": "Rulli 2h20 come da allenamento",
+"ora": "09:00"
+}
+],
+"meals": {
+"colazione": "07:15:\nPane tostato 120 g\nMarmellata 40 g\nLatte 250 ml\nYogurt greco 150 g\nBanana 150 g",
+"pre": "",
+"durante": "150 g di carboidrati in tutto (circa 65 g all'ora): 2 borracce da 750 ml con 45 g ciascuna + 2 gel da 30 g (maltodestrine/fruttosio circa 1:0,8). Sui rulli si suda di più: bere 500-800 ml all'ora",
+"merenda": "11:30 · recupero immediato:\nLatte 250 ml\nBanana 120 g\nMiele 20 g",
+"pranzo": "12:45 · a casa, prima del lavoro:\nRiso basmati 140 g\nPollo 120 g\nZucchine 100 g\nOlio EVO 10 g",
+"spuntino": "17:00 · al lavoro, da portare:\nPane 80 g\nBresaola 50 g",
+"cena": "19:30 · in pausa al lavoro, da portare:\nPasta 130 g\nSalmone 180 g\nVerdure 200 g\nOlio EVO 20 g",
+"prenanna": "22:30 · a casa:\nYogurt greco 150 g\nNoci 20 g"
+},
+"note": "Turno Secondo. Rulli 2h20 alle 9 (scambiati con la corsa di sabato). Da portare al lavoro: spuntino e cena."
 }
 }
 }
