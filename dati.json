@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-20-1",
+"versione": "2026-12-20-2",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -480,20 +480,20 @@
 "tipo": "Nuoto",
 "durata": 81,
 "note": "3500 m",
-"ora": "10:00"
+"ora": "11:00"
 }
 ],
 "meals": {
-"colazione": "07:45:\nLatte 250 ml\nAvena 80 g\nMiele 20 g\nBanana 120 g\nMandorle 15 g",
+"colazione": "08:30:\nLatte 250 ml\nAvena 80 g\nMiele 20 g\nBanana 120 g\nMandorle 15 g",
 "spuntino": "",
-"pre": "09:15:\nPane bianco 60 g\nMarmellata 30 g",
+"pre": "10:15:\nPane bianco 60 g\nMarmellata 30 g",
 "durante": "75 g di carboidrati in soluzione durante il nuoto (circa 80′)",
-"pranzo": "12:30 · a casa, dopo il nuoto:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
+"pranzo": "13:00 · al lavoro, appena arrivi dopo il nuoto, da portare:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
 "merenda": "17:00 · al lavoro, da portare:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
 "cena": "19:30 · in pausa al lavoro, da portare:\nPatate 400 g\n3 uova intere (sode)\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
 "prenanna": "22:30 · a casa:\nLatte 200 ml"
 },
-"note": "Turno Secondo. Nuoto 3500 m alle 10 (circa 1h20). Da portare al lavoro: merenda e cena."
+"note": "Turno Secondo. Nuoto 3500 m alle 11 (circa 1h20), poi dritto al lavoro. Da portare: pranzo, merenda e cena."
 },
 "2026-12-22": {
 "turno": "pomeriggio",
