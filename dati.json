@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-22-5",
+"versione": "2026-12-22-6",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -525,7 +525,7 @@
 "note": "Turno Secondo. Ripetute 10×200 alle 9:30 (circa 52′). Da portare al lavoro: merenda e cena. Aggiunti i pesi: pane 50 g in più a cena. Stasera niente pre-nanna."
 },
 "2026-12-23": {
-"turno": "pomeriggio",
+"turno": "riposo",
 "menu": "ven",
 "workouts": [
 {
@@ -540,12 +540,12 @@
 "spuntino": "",
 "pre": "10:15:\nPane bianco 60 g\nMarmellata 30 g",
 "durante": "75 g di carboidrati in soluzione durante il nuoto (circa 1h15)",
-"pranzo": "13:00 · al lavoro, appena arrivi dopo il nuoto, da portare:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
-"merenda": "17:00 · al lavoro, da portare:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
-"cena": "19:30 · in pausa al lavoro, da portare:\nPatate 400 g\n3 uova intere (sode)\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
-"prenanna": "22:30 · a casa:\nLatte 200 ml"
+"pranzo": "13:00 · a casa, dopo il nuoto:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
+"merenda": "16:30:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
+"cena": "20:00:\nPatate 400 g\n3 uova intere\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
+"prenanna": "22:00:\nLatte 200 ml"
 },
-"note": "Turno Secondo (da confermare). Nuoto 3700 m alle 11, poi dritto al lavoro. Da portare: pranzo, merenda e cena."
+"note": "Riposo dal lavoro. Nuoto 3700 m alle 11, poi tutti i pasti a casa."
 },
 "2026-12-24": {
 "turno": "riposo",
