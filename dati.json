@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-22-3",
+"versione": "2026-12-22-4",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -519,10 +519,10 @@
 "durante": "45 g di carboidrati durante la corsa (1 gel o borraccia)",
 "pranzo": "12:00 · a casa, dopo la corsa:\nRiso basmati 150 g\nPollo 150 g\nZucchine 200 g\nOlio EVO 20 g\nFrutta 150 g",
 "merenda": "17:00 · al lavoro, da portare:\nYogurt bianco 150 g\nCereali 50 g\nNoci 20 g",
-"cena": "19:30 · in pausa al lavoro, da portare:\nPasta 100 g\nOrata 180 g\nVerdure 200 g\nOlio EVO 20 g",
+"cena": "19:30 · in pausa al lavoro, da portare:\nPasta 100 g\nOrata 180 g\nVerdure 200 g\nOlio EVO 20 g\nPane 80 g (in più, per i pesi)",
 "prenanna": ""
 },
-"note": "Turno Secondo. Ripetute 10×200 alle 9:30 (circa 52′). Da portare al lavoro: merenda e cena. Aggiunti i pesi. Stasera niente pre-nanna: pane 80 g e bresaola 50 g passano alla colazione di domani."
+"note": "Turno Secondo. Ripetute 10×200 alle 9:30 (circa 52′). Da portare al lavoro: merenda e cena. Aggiunti i pesi: pane 80 g in più a cena. Stasera niente pre-nanna."
 },
 "2026-12-23": {
 "turno": "pomeriggio",
@@ -536,7 +536,7 @@
 }
 ],
 "meals": {
-"colazione": "08:30:\nLatte 250 ml\nAvena 80 g\nMiele 20 g\nBanana 120 g\nMandorle 15 g\nPane 80 g (in più, per i pesi di ieri)\nBresaola 50 g (in più, per i pesi di ieri)",
+"colazione": "08:30:\nLatte 250 ml\nAvena 80 g\nMiele 20 g\nBanana 120 g\nMandorle 15 g",
 "spuntino": "",
 "pre": "10:15:\nPane bianco 60 g\nMarmellata 30 g",
 "durante": "75 g di carboidrati in soluzione durante il nuoto (circa 1h15)",
