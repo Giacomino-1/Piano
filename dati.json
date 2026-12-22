@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-21-1",
+"versione": "2026-12-22-1",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -505,6 +505,11 @@
 "durata": 52,
 "note": "10×200 m Z4, recupero 300 m Z2 (11,1 km)",
 "ora": "09:30"
+},
+{
+"tipo": "Pesi",
+"durata": 45,
+"note": "Durata indicativa"
 }
 ],
 "meals": {
@@ -515,9 +520,9 @@
 "pranzo": "12:00 · a casa, dopo la corsa:\nRiso basmati 150 g\nPollo 150 g\nZucchine 200 g\nOlio EVO 20 g\nFrutta 150 g",
 "merenda": "17:00 · al lavoro, da portare:\nYogurt bianco 150 g\nCereali 50 g\nNoci 20 g",
 "cena": "19:30 · in pausa al lavoro, da portare:\nPasta 100 g\nOrata 180 g\nVerdure 200 g\nOlio EVO 20 g",
-"prenanna": "22:30 · a casa:\nLatte 200 ml"
+"prenanna": "22:30 · a casa:\nLatte 200 ml\nPane 80 g (aggiunta per i pesi)\nBresaola 50 g (aggiunta per i pesi)"
 },
-"note": "Turno Secondo. Ripetute 10×200 alle 9:30 (circa 52′). Da portare al lavoro: merenda e cena."
+"note": "Turno Secondo. Ripetute 10×200 alle 9:30 (circa 52′). Da portare al lavoro: merenda e cena. Aggiunti i pesi: in più pane 80 g e bresaola 50 g, da mangiare al lavoro se li hai, altrimenti alle 22:30 con il latte."
 },
 "2026-12-23": {
 "turno": "pomeriggio",
