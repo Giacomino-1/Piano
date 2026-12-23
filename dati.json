@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-22-6",
+"versione": "2026-12-23-1",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -532,20 +532,20 @@
 "tipo": "Nuoto",
 "durata": 77,
 "note": "3700 m",
-"ora": "11:00"
+"ora": "10:00"
 }
 ],
 "meals": {
-"colazione": "08:30:\nLatte 250 ml\nAvena 80 g\nMiele 20 g\nBanana 120 g\nMandorle 15 g",
+"colazione": "08:20:\nLatte 250 ml\nAvena 80 g\nMiele 20 g\nBanana 120 g\nMandorle 15 g",
 "spuntino": "",
-"pre": "10:15:\nPane bianco 60 g\nMarmellata 30 g",
+"pre": "09:15:\nPane bianco 60 g\nMarmellata 30 g",
 "durante": "75 g di carboidrati in soluzione durante il nuoto (circa 1h15)",
-"pranzo": "13:00 · a casa, dopo il nuoto:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
-"merenda": "16:30:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
+"pranzo": "12:00 · a casa, dopo il nuoto:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
+"merenda": "16:00:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
 "cena": "20:00:\nPatate 400 g\n3 uova intere\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
 "prenanna": "22:00:\nLatte 200 ml"
 },
-"note": "Riposo dal lavoro. Nuoto 3700 m alle 11, poi tutti i pasti a casa."
+"note": "Riposo dal lavoro. Nuoto 3700 m alle 10, poi tutti i pasti a casa."
 },
 "2026-12-24": {
 "turno": "riposo",
