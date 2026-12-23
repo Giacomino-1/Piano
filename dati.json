@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-23-1",
+"versione": "2026-12-23-2",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -536,7 +536,7 @@
 }
 ],
 "meals": {
-"colazione": "08:20:\nLatte 250 ml\nAvena 80 g\nMiele 20 g\nBanana 120 g\nMandorle 15 g",
+"colazione": "07:30:\nLatte 250 ml\nAvena 80 g\nMiele 20 g\nBanana 120 g\nMandorle 15 g",
 "spuntino": "",
 "pre": "09:15:\nPane bianco 60 g\nMarmellata 30 g",
 "durante": "75 g di carboidrati in soluzione durante il nuoto (circa 1h15)",
