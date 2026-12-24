@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-23-2",
+"versione": "2026-12-24-1",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -555,20 +555,20 @@
 "tipo": "Bici",
 "durata": 81,
 "note": "Rulli",
-"ora": "10:00"
+"ora": "08:00"
 }
 ],
 "meals": {
-"colazione": "08:00:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 20 g\nBurro di arachidi 20 g",
-"pre": "09:30:\nPane 60 g\nMarmellata 30 g",
+"colazione": "06:30:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 20 g\nBurro di arachidi 20 g",
+"pre": "",
 "durante": "60 g di carboidrati sui rulli (1 borraccia + 1 gel). Sui rulli si suda di più: bere 500-800 ml all'ora",
 "pranzo": "12:30:\nPasta 130 g\nTonno al naturale sgocciolato 100 g\nPomodorini\nOlio EVO 20 g",
-"spuntino": "16:30:\nPane 80 g\nProsciutto crudo sgrassato 50 g",
-"merenda": "",
+"spuntino": "09:45 · dopo i rulli:\nPane 80 g\nProsciutto crudo sgrassato 50 g",
+"merenda": "16:30:\nPane 60 g\nMarmellata 30 g\nYogurt greco 170 g\nMandorle 20 g",
 "cena": "20:00 · cena della vigilia:\nRiso 100 g\nPesce 180 g (al posto del manzo, se si mangia pesce)\nVerdure 200 g\nOlio EVO 15 g",
-"prenanna": "22:30:\nYogurt greco 170 g\nMandorle 20 g"
+"prenanna": ""
 },
-"note": "Riposo dal lavoro. Rulli 1h20 alle 10. Vigilia: a cena va bene il pesce al posto del manzo."
+"note": "Riposo dal lavoro. Rulli 1h20 alle 8. Pane e marmellata spostati alla merenda (colazione vicina ai rulli), yogurt e mandorle anticipati dal pre-nanna. Vigilia: a cena va bene il pesce al posto del manzo."
 },
 "2026-12-25": {
 "turno": "riposo",
