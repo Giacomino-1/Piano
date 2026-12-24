@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-24-2",
+"versione": "2026-12-24-3",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -561,8 +561,8 @@
 "meals": {
 "colazione": "06:30:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 20 g\nBurro di arachidi 20 g",
 "pre": "",
-"durante": "120 g di carboidrati in tutto sui rulli (circa 60 g all'ora: 2 borracce da 45 g + 1 gel da 30 g). Sui rulli si suda di più: bere 500-800 ml all'ora",
-"pranzo": "13:00:\nPasta 130 g (160 g se durante hai preso solo 60 g)\nTonno al naturale sgocciolato 100 g\nPomodorini\nOlio EVO 20 g",
+"durante": "Circa 60 g di carboidrati in tutto sui rulli (quello che stai prendendo). Sui rulli si suda di più: bere 500-800 ml all'ora",
+"pranzo": "13:00:\nPasta 160 g (in più perché sui rulli hai preso circa 60 g)\nTonno al naturale sgocciolato 100 g\nPomodorini\nOlio EVO 20 g",
 "spuntino": "Appena sceso dai rulli:\nLatte 250 ml\nBanana 120 g\nMiele 20 g\nPane 80 g\nProsciutto crudo sgrassato 50 g",
 "merenda": "16:30:\nPane 60 g\nMarmellata 30 g\nYogurt greco 170 g\nMandorle 20 g",
 "cena": "20:00 · cena della vigilia:\nRiso 100 g\nPesce 180 g (al posto del manzo, se si mangia pesce)\nVerdure 200 g\nOlio EVO 15 g",
