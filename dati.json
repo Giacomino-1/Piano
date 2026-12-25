@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-24-5",
+"versione": "2026-12-25-1",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -578,20 +578,20 @@
 "tipo": "Corsa",
 "durata": 71,
 "note": "Lento collinare, 13,1 km",
-"ora": "09:00"
+"ora": "09:10"
 }
 ],
 "meals": {
-"colazione": "07:30:\nLatte 250 ml\nPane tostato 120 g\nMarmellata 40 g\n2 uova intere",
-"pre": "08:30:\nBanana 150 g\nMiele 20 g",
-"durante": "40 g di carboidrati durante la corsa (1 gel o borraccia)",
+"colazione": "08:15 · subito, un'ora prima della corsa:\nPane 80 g\nMarmellata 30 g\nBanana 120 g",
+"pre": "",
+"durante": "Circa 40 g di carboidrati durante la corsa (1 gel o borraccia)",
 "pranzo": "13:00 · pranzo di Natale. Come riferimento:\nPasta 150 g\nCarne magra 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
-"spuntino": "",
+"spuntino": "10:30 · appena rientri:\nLatte 250 ml\n2 uova intere\nPane 40 g",
 "merenda": "17:00:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
 "cena": "20:30:\nRiso 120 g\nSpigola 180 g\nVerdure 200 g\nOlio EVO 20 g",
 "prenanna": "22:30:\nYogurt bianco 150 g\nNoci 15 g"
 },
-"note": "Natale. Corsa lenta collinare alle 9. Il pranzo di Natale prende il posto del pranzo del piano: tieni pasta, carne e verdure come riferimento per le quantità."
+"note": "Natale. Corsa lenta collinare verso le 9:10. Colazione leggera subito, il resto (latte, uova, pane) appena rientri. Il pranzo di Natale prende il posto del pranzo del piano: tieni pasta, carne e verdure come riferimento per le quantità."
 },
 "2026-12-26": {
 "turno": "riposo",
