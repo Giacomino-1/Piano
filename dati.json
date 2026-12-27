@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-25-1",
+"versione": "2026-12-27-1",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -627,21 +627,21 @@
 {
 "tipo": "Corsa",
 "durata": 78,
-"note": "Lungo aerobico, 17 km (se non riesci si sposta a lunedì 28)",
-"ora": "15:30"
+"note": "Lungo aerobico, 17 km",
+"ora": "10:00"
 }
 ],
 "meals": {
-"colazione": "08:30 · nel van:\nLatte 250 ml\nPane tostato 120 g\nMarmellata 40 g\n2 uova intere",
-"pranzo": "12:30:\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
-"pre": "14:45:\nBanana 150 g\nMiele 20 g",
+"colazione": "07:30:\nLatte 250 ml\nPane tostato 120 g\nMarmellata 40 g\nYogurt greco 170 g (al posto delle 2 uova; in alternativa crudo o bresaola 50 g)",
+"pranzo": "12:30 · dopo la corsa:\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
+"pre": "09:15:\nBanana 150 g\nMiele 20 g",
 "durante": "50 g di carboidrati durante il lungo (2 gel o 1 gel + borraccia)",
 "spuntino": "",
-"merenda": "17:15 · dopo la corsa:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
+"merenda": "16:30:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
 "cena": "20:30:\nRiso 120 g\nSpigola 180 g\nVerdure 200 g\nOlio EVO 20 g",
 "prenanna": "22:30:\nYogurt bianco 150 g\nNoci 15 g"
 },
-"note": "In van. Lungo aerobico nel pomeriggio, se riesci. Se lo sposti a lunedì, dimmelo e sposto anche il menu."
+"note": "In van. Lungo aerobico di 17 km alle 10. Niente uova: a colazione yogurt greco al posto delle uova."
 }
 }
 }
