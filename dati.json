@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-27-1",
+"versione": "2026-12-27-2",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -642,6 +642,167 @@
 "prenanna": "22:30:\nYogurt bianco 150 g\nNoci 15 g"
 },
 "note": "In van. Lungo aerobico di 17 km alle 10. Niente uova: a colazione yogurt greco al posto delle uova."
+},
+"2026-12-28": {
+"turno": "riposo",
+"menu": "mer",
+"workouts": [
+{
+"tipo": "Bici",
+"durata": 75,
+"note": "Rulli: 6 blocchi Z3 con finale Z4, partenza 16:00-16:30",
+"ora": "16:00"
+}
+],
+"meals": {
+"colazione": "08:00:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 20 g\nBurro di arachidi 20 g",
+"spuntino": "10:30:\nPane 80 g\nProsciutto crudo sgrassato 50 g",
+"pranzo": "12:45:\nPasta 130 g\nTonno al naturale sgocciolato 100 g\nPomodorini\nOlio EVO 20 g",
+"pre": "15:00:\nPane 60 g\nMarmellata 30 g",
+"durante": "60 g di carboidrati sui rulli (1 borraccia + 1 gel). Sui rulli si suda di più: bere 500-800 ml all'ora",
+"merenda": "17:45 · recupero dopo i rulli (è il pre-nanna anticipato):\nYogurt greco 170 g\nMandorle 20 g",
+"cena": "20:00:\nRiso 100 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 15 g",
+"prenanna": ""
+},
+"note": "Riposo dal lavoro. Rulli 1h15 alle 16:00-16:30."
+},
+"2026-12-29": {
+"turno": "pomeriggio",
+"menu": "ven",
+"workouts": [
+{
+"tipo": "Nuoto",
+"durata": 69,
+"note": "Piramidale, 3200 m",
+"ora": "10:00"
+}
+],
+"meals": {
+"colazione": "07:45:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 20 g\nMandorle 15 g",
+"spuntino": "",
+"pranzo": "12:15 · a casa, dopo il nuoto:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
+"pre": "09:15:\nPane bianco 60 g\nMarmellata 30 g",
+"durante": "60 g di carboidrati in soluzione durante il nuoto (circa 1h10)",
+"merenda": "17:00 · al lavoro, da portare:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
+"cena": "19:30 · in pausa al lavoro, da portare:\nPatate 400 g\n3 uova intere (sode)\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
+"prenanna": "22:30 · a casa:\nLatte 200 ml"
+},
+"note": "Turno Secondo. Nuoto 3200 m alle 10. Da portare al lavoro: merenda e cena."
+},
+"2026-12-30": {
+"turno": "notte",
+"menu": "dom",
+"workouts": [
+{
+"tipo": "Corsa",
+"durata": 65,
+"note": "Medio progressivo Z3-Z4, 14,4 km",
+"ora": "10:30"
+}
+],
+"meals": {
+"colazione": "08:00:\nLatte 250 ml\nPane tostato 120 g\nMarmellata 40 g\n2 uova intere",
+"spuntino": "",
+"pranzo": "12:15 · a casa, dopo la corsa:\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
+"pre": "09:45:\nBanana 150 g\nMiele 20 g",
+"durante": "50 g di carboidrati durante la corsa",
+"merenda": "17:00 · a casa:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
+"cena": "20:00 · a casa, prima del turno:\nRiso 120 g\nSpigola 180 g\nVerdure 200 g\nOlio EVO 20 g",
+"prenanna": "02:00 · al lavoro di notte, da portare:\nYogurt bianco 150 g\nNoci 15 g"
+},
+"note": "Corsa alle 10:30, poi turno di notte 22-06. Se riesci, dormi un po' nel pomeriggio. Da portare al lavoro: yogurt e noci."
+},
+"2026-12-31": {
+"turno": "notte",
+"menu": "mer",
+"workouts": [
+{
+"tipo": "Bici",
+"durata": 65,
+"note": "Rulli: 3 blocchi lunghi Z3",
+"ora": "17:00"
+}
+],
+"meals": {
+"colazione": "06:45 · appena a casa, prima di dormire:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 20 g\nBurro di arachidi 20 g",
+"spuntino": "18:20 · dopo i rulli:\nPane 80 g\nProsciutto crudo sgrassato 50 g",
+"pranzo": "13:30 · al risveglio:\nPasta 130 g\nTonno al naturale sgocciolato 100 g\nPomodorini\nOlio EVO 20 g",
+"pre": "16:00:\nPane 60 g\nMarmellata 30 g",
+"durante": "60 g di carboidrati sui rulli (1 borraccia + 1 gel)",
+"merenda": "",
+"cena": "20:15 · a casa, prima del turno:\nRiso 100 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 15 g",
+"prenanna": "02:00 · al lavoro di notte, da portare:\nYogurt greco 170 g\nMandorle 20 g"
+},
+"note": "Fine notte alle 6, dormi la mattina. Rulli alle 17, poi di nuovo notte 22-06 (Capodanno al lavoro). Da portare al lavoro: yogurt e mandorle."
+},
+"2027-01-01": {
+"turno": "riposo",
+"menu": "ven",
+"workouts": [
+{
+"tipo": "Nuoto",
+"durata": 74,
+"note": "3500 m. Capodanno: verificare che la piscina sia aperta",
+"ora": "16:00"
+}
+],
+"meals": {
+"colazione": "06:45 · appena a casa, prima di dormire:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 20 g\nMandorle 15 g",
+"spuntino": "",
+"pranzo": "13:15 · al risveglio, prima del nuoto:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
+"pre": "15:15:\nPane bianco 60 g\nMarmellata 30 g",
+"durante": "75 g di carboidrati in soluzione durante il nuoto (circa 1h15)",
+"merenda": "17:45 · dopo il nuoto:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
+"cena": "20:00:\nPatate 400 g\n3 uova intere\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
+"prenanna": "22:00:\nLatte 200 ml"
+},
+"note": "Fine notte alle 6, poi riposo dal lavoro. Dormi la mattina, nuoto alle 16 se la piscina è aperta."
+},
+"2027-01-02": {
+"turno": "pomeriggio",
+"menu": "gio",
+"workouts": [
+{
+"tipo": "Corsa",
+"durata": 54,
+"note": "Ripetute in salita, 11 km",
+"ora": "10:30"
+}
+],
+"meals": {
+"colazione": "08:00:\nPane tostato 120 g\nMarmellata 40 g\nYogurt greco 170 g\nBanana 150 g\nMandorle 20 g",
+"spuntino": "",
+"pranzo": "12:15 · a casa, dopo la corsa:\nRiso basmati 150 g\nPollo 150 g\nZucchine 200 g\nOlio EVO 20 g\nFrutta 150 g",
+"pre": "09:45:\nPane bianco 60 g\nMiele 25 g",
+"durante": "45 g di carboidrati durante la corsa",
+"merenda": "17:00 · al lavoro, da portare:\nYogurt bianco 150 g\nCereali 50 g\nNoci 20 g",
+"cena": "19:30 · in pausa al lavoro, da portare:\nPasta 100 g\nOrata 180 g\nVerdure 200 g\nOlio EVO 20 g",
+"prenanna": "22:30 · a casa:\nLatte 200 ml"
+},
+"note": "Turno Secondo. Ripetute in salita alle 10:30. Da portare al lavoro: merenda e cena."
+},
+"2027-01-03": {
+"turno": "pomeriggio",
+"menu": "cicllungo",
+"workouts": [
+{
+"tipo": "Bici",
+"durata": 148,
+"note": "Outdoor 2h30, 4 salite da 8'",
+"ora": "09:00"
+}
+],
+"meals": {
+"colazione": "07:00:\nPane tostato 120 g\nMarmellata 40 g\nLatte 250 ml\nYogurt greco 150 g\nBanana 150 g",
+"spuntino": "17:00 · al lavoro, da portare (è il pre-nanna anticipato):\nYogurt greco 150 g\nNoci 20 g",
+"pranzo": "12:30 · a casa, prima del lavoro:\nPasta 150 g\nPollo 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
+"pre": "08:30:\nBanana 120 g\nMiele 20 g",
+"durante": "150 g di carboidrati in tutto (circa 60 g all'ora): 2 borracce da 750 ml con 45 g ciascuna + 2 gel da 30 g. Bere 500-800 ml all'ora, sodio 300-600 mg all'ora",
+"merenda": "11:40 · recupero appena rientri:\nLatte 250 ml\nBanana 120 g\nMiele 20 g",
+"cena": "19:30 · in pausa al lavoro, da portare:\nRiso 120 g\nSalmone 180 g\nPane 60 g\nVerdure 200 g\nOlio EVO 20 g",
+"prenanna": ""
+},
+"note": "Turno Secondo. Bici 2h30 alle 9, rientro verso le 11:30. Da portare al lavoro: spuntino e cena."
 }
 }
 }
