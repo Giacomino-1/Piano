@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-28-1",
+"versione": "2026-12-28-2",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -648,10 +648,15 @@
 "menu": "mer",
 "workouts": [
 {
+"tipo": "Altro",
+"note": "Trekking 3 km, circa 300 kcal (mattina)",
+"fatto": true
+},
+{
 "tipo": "Bici",
-"durata": 75,
-"note": "Rulli: 6 blocchi Z3 con finale Z4, partenza 16:00-16:30",
-"ora": "16:00"
+"durata": 90,
+"note": "Rulli 1h30: 6 blocchi Z3 con finale Z4",
+"ora": "15:40"
 }
 ],
 "meals": {
@@ -659,12 +664,12 @@
 "spuntino": "10:30:\nPane 80 g\nProsciutto crudo sgrassato 50 g",
 "pranzo": "12:45:\nPasta 130 g\nTonno al naturale sgocciolato 100 g\nPomodorini\nOlio EVO 20 g",
 "pre": "15:00:\nPane 60 g\nMarmellata 30 g",
-"durante": "60 g di carboidrati sui rulli (1 borraccia + 1 gel). Sui rulli si suda di più: bere 500-800 ml all'ora",
-"merenda": "17:45 · recupero dopo i rulli (è il pre-nanna anticipato):\nYogurt greco 170 g\nMandorle 20 g",
-"cena": "20:00:\nRiso 100 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 15 g",
+"durante": "75-80 g di carboidrati in tutto sui rulli (1h30). Bere 500-800 ml all'ora",
+"merenda": "17:30 · recupero dopo i rulli:\nYogurt greco 170 g\nMandorle 20 g\nCereali 50 g\nBanana 120 g",
+"cena": "20:00:\nRiso 130 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 15 g",
 "prenanna": ""
 },
-"note": "Riposo dal lavoro. Rulli 1h15 alle 16:00-16:30."
+"note": "Riposo dal lavoro. Trekking al mattino (3 km, circa 300 kcal), rulli 1h30 nel pomeriggio. Più carboidrati a merenda e a cena."
 },
 "2026-12-29": {
 "turno": "pomeriggio",
