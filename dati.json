@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-29-2",
+"versione": "2026-12-29-3",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -679,20 +679,20 @@
 "tipo": "Corsa",
 "durata": 65,
 "note": "Medio progressivo Z3-Z4, 14,4 km",
-"ora": "10:30"
+"ora": "12:00"
 }
 ],
 "meals": {
-"colazione": "08:00:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 15 g\nMandorle 10 g\nProteine in polvere 15 g (mezzo misurino)",
+"colazione": "09:00:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 15 g\nMandorle 10 g\nProteine in polvere 15 g (mezzo misurino)",
 "spuntino": "",
-"pranzo": "12:15 · a casa, dopo la corsa:\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
-"pre": "09:45:\nBanana 150 g\nMiele 20 g",
+"pranzo": "13:20 · dopo la corsa, pronto per le 13:15 in un contenitore da portare via:\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
+"pre": "11:15:\nBanana 150 g\nMiele 20 g",
 "durante": "50 g di carboidrati durante la corsa",
-"merenda": "17:00 · al lavoro, da portare:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
-"cena": "19:30 · in pausa al lavoro, da portare:\nRiso 120 g\n3 uova intere (sode)\nVerdure 200 g\nOlio EVO 10 g",
+"merenda": "17:30 · al lavoro, da portare:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
+"cena": "20:00 · in pausa al lavoro, da portare:\nRiso 120 g\n3 uova intere (sode)\nVerdure 200 g\nOlio EVO 10 g",
 "prenanna": "22:30 · a casa:\nYogurt bianco 150 g\nNoci 15 g"
 },
-"note": "Turno Secondo. Corsa medio progressivo alle 10:30. A cena uova al posto della spigola (scambiate con mercoledì), a colazione avena. Da portare al lavoro: merenda e cena."
+"note": "Turno Secondo. Corsa medio progressivo alle 12:00, rientro verso le 13:05. Pranzo pronto per le 13:15 in un contenitore: se non fa in tempo a mangiare a casa, lo porta al lavoro. Da portare anche merenda e cena."
 },
 "2026-12-30": {
 "turno": "notte",
