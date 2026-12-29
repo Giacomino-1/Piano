@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-29-1",
+"versione": "2026-12-29-2",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -683,16 +683,16 @@
 }
 ],
 "meals": {
-"colazione": "08:00:\nLatte 250 ml\nPane tostato 120 g\nMarmellata 40 g\nYogurt greco 170 g (al posto delle 2 uova)\nMandorle 20 g",
+"colazione": "08:00:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 15 g\nMandorle 10 g\nProteine in polvere 15 g (mezzo misurino)",
 "spuntino": "",
 "pranzo": "12:15 · a casa, dopo la corsa:\nPasta 150 g\nManzo magro 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
 "pre": "09:45:\nBanana 150 g\nMiele 20 g",
 "durante": "50 g di carboidrati durante la corsa",
 "merenda": "17:00 · al lavoro, da portare:\nYogurt greco 170 g\nAvena 50 g\nMandorle 20 g",
-"cena": "19:30 · in pausa al lavoro, da portare:\nPatate 400 g\n3 uova intere (sode)\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
+"cena": "19:30 · in pausa al lavoro, da portare:\nRiso 120 g\n3 uova intere (sode)\nVerdure 200 g\nOlio EVO 10 g",
 "prenanna": "22:30 · a casa:\nYogurt bianco 150 g\nNoci 15 g"
 },
-"note": "Turno Secondo. Corsa medio progressivo alle 10:30. Cena scambiata con mercoledì: stasera patate e uova, quindi niente uova a colazione. Da portare al lavoro: merenda e cena."
+"note": "Turno Secondo. Corsa medio progressivo alle 10:30. A cena uova al posto della spigola (scambiate con mercoledì), a colazione avena. Da portare al lavoro: merenda e cena."
 },
 "2026-12-30": {
 "turno": "notte",
@@ -712,10 +712,10 @@
 "pre": "09:15:\nPane bianco 60 g\nMarmellata 30 g",
 "durante": "60 g di carboidrati in soluzione durante il nuoto (circa 1h10)",
 "merenda": "17:00 · a casa:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
-"cena": "20:00 · a casa, prima del turno:\nRiso 120 g\nSpigola 180 g\nVerdure 200 g\nOlio EVO 20 g",
+"cena": "20:00 · a casa, prima del turno:\nPatate 400 g\nSpigola 180 g\nPane 70 g\nVerdure 200 g\nOlio EVO 25 g",
 "prenanna": "02:00 · al lavoro di notte, da portare:\nLatte 200 ml"
 },
-"note": "Nuoto 3200 m alle 10, poi turno di notte 22-06. Cena scambiata con martedì: riso e spigola. Se riesci, dormi un po' nel pomeriggio. Da portare al lavoro: latte."
+"note": "Nuoto 3200 m alle 10, poi turno di notte 22-06. A cena spigola al posto delle uova (scambiate con martedì). Se riesci, dormi un po' nel pomeriggio. Da portare al lavoro: latte."
 },
 "2026-12-31": {
 "turno": "notte",
