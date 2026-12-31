@@ -1,5 +1,5 @@
 {
-"versione": "2026-12-31-1",
+"versione": "2026-12-31-2",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -725,7 +725,8 @@
 "tipo": "Corsa",
 "durata": 54,
 "note": "Ripetute in salita, 11 km (anticipate da sabato 2)",
-"ora": "10:00"
+"ora": "10:00",
+"fatto": true
 },
 {
 "tipo": "Bici",
@@ -748,26 +749,26 @@
 },
 "2027-01-01": {
 "turno": "riposo",
-"menu": "sab",
+"menu": "cicllungo",
 "workouts": [
 {
 "tipo": "Bici",
-"durata": 148,
-"note": "Lungo outdoor 2h30, 4 salite da 8' (anticipato da domenica 3, durata da confermare)",
-"ora": "13:30"
+"durata": 180,
+"note": "Lungo easy 3 ore",
+"ora": "13:00"
 }
 ],
 "meals": {
 "colazione": "06:45 · appena a casa, prima di dormire:\nPane tostato 120 g\nMarmellata 40 g\nLatte 250 ml\nYogurt greco 150 g\nBanana 150 g",
 "spuntino": "17:45:\nPane 80 g\nBresaola 50 g",
-"pranzo": "11:30 · al risveglio, due ore prima della bici:\nRiso basmati 140 g\nPollo 120 g\nZucchine 100 g\nOlio EVO 10 g",
+"pranzo": "11:00 · al risveglio, due ore prima della bici:\nRiso basmati 140 g\nPollo 120 g\nZucchine 100 g\nOlio EVO 10 g",
 "pre": "",
-"durante": "150 g di carboidrati in tutto (circa 60 g all'ora): 2 borracce da 750 ml con 45 g ciascuna + 2 gel da 30 g. Bere 500-800 ml all'ora, sodio 300-600 mg all'ora",
+"durante": "180 g di carboidrati in tutto (60 g all'ora): 2 borracce da 750 ml con 45 g ciascuna + 3 gel da 30 g. Bere 500-800 ml all'ora, sodio 300-600 mg all'ora",
 "merenda": "16:10 · recupero appena rientri:\nLatte 250 ml\nBanana 120 g\nMiele 20 g",
-"cena": "20:00:\nPasta 130 g\nSalmone 180 g\nVerdure 200 g\nOlio EVO 20 g",
+"cena": "20:00:\nPasta 150 g\nSalmone 180 g\nPane 60 g\nVerdure 200 g\nOlio EVO 20 g",
 "prenanna": "22:00:\nYogurt greco 150 g\nNoci 20 g"
 },
-"note": "Fine notte alle 6, dormi la mattina. Bici 13:30-16:00 per rientrare con la luce, porta comunque le luci."
+"note": "Fine notte alle 6, dormi la mattina. Bici easy 13:00-16:00 per rientrare con la luce, porta comunque le luci."
 },
 "2027-01-02": {
 "turno": "pomeriggio",
@@ -776,7 +777,7 @@
 {
 "tipo": "Nuoto",
 "durata": 74,
-"note": "3500 m (spostato da venerdì 1, da confermare)",
+"note": "3500 m (spostato da venerdì 1)",
 "ora": "10:00"
 }
 ],
@@ -794,19 +795,26 @@
 },
 "2027-01-03": {
 "turno": "pomeriggio",
-"menu": "mar",
-"workouts": [],
+"menu": "cicllungo",
+"workouts": [
+{
+"tipo": "Bici",
+"durata": 148,
+"note": "Outdoor 2h30, 4 salite da 8'",
+"ora": "09:00"
+}
+],
 "meals": {
-"colazione": "08:30:\nPane tostato 100 g\n2 uova intere\nMarmellata 25 g\nLatte 200 ml",
-"spuntino": "16:30 · al lavoro, da portare:\nYogurt greco 170 g\nMela 150 g\nMandorle 20 g",
-"pranzo": "12:30 · a casa, prima del lavoro:\nRiso 110 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 15 g",
-"pre": "",
-"durante": "",
-"merenda": "",
-"cena": "19:30 · in pausa al lavoro, da portare:\nPatate 350 g\nMerluzzo 180 g\nPane 60 g\nVerdure 200 g\nOlio EVO 20 g",
-"prenanna": "22:30 · a casa:\nYogurt bianco 125 g\nNoci 20 g"
+"colazione": "07:00:\nPane tostato 120 g\nMarmellata 40 g\nLatte 250 ml\nYogurt greco 150 g\nBanana 150 g",
+"spuntino": "17:00 · al lavoro, da portare (è il pre-nanna anticipato):\nYogurt greco 150 g\nNoci 20 g",
+"pranzo": "12:30 · a casa, prima del lavoro:\nPasta 150 g\nPollo 150 g\nVerdure 200 g\nOlio EVO 20 g\nFrutta 150 g",
+"pre": "08:30:\nBanana 120 g\nMiele 20 g",
+"durante": "150 g di carboidrati in tutto (circa 60 g all'ora): 2 borracce da 750 ml con 45 g ciascuna + 2 gel da 30 g. Bere 500-800 ml all'ora, sodio 300-600 mg all'ora",
+"merenda": "11:40 · recupero appena rientri:\nLatte 250 ml\nBanana 120 g\nMiele 20 g",
+"cena": "19:30 · in pausa al lavoro, da portare:\nRiso 120 g\nSalmone 180 g\nPane 60 g\nVerdure 200 g\nOlio EVO 20 g",
+"prenanna": ""
 },
-"note": "Turno Secondo, nessun allenamento (la bici è anticipata a venerdì, da confermare). Menu più leggero del piano, senza pre e durante. Da portare al lavoro: spuntino e cena."
+"note": "Turno Secondo. Bici 2h30 alle 9, rientro verso le 11:30. Da portare al lavoro: spuntino e cena."
 }
 }
 }
