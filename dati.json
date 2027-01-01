@@ -1,5 +1,5 @@
 {
-"versione": "2027-01-01-2",
+"versione": "2027-01-01-3",
 "turni": {
 "mattina": {
 "label": "Primo",
@@ -779,19 +779,25 @@
 "durata": 74,
 "note": "3500 m (spostato da venerdì 1)",
 "ora": "09:00"
+},
+{
+"tipo": "Pesi",
+"durata": 40,
+"note": "Forse: parte superiore e addome, leggera",
+"ora": "10:30"
 }
 ],
 "meals": {
 "colazione": "06:45:\nLatte 250 ml\nAvena 80 g\nBanana 120 g\nMiele 20 g\nMandorle 15 g",
-"spuntino": "",
-"pranzo": "12:00 · a casa, prima del lavoro:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
+"spuntino": "10:20 · tra nuoto e palestra:\nBanana 150 g (è la frutta della merenda, anticipata)",
+"pranzo": "12:15 · a casa, prima del lavoro:\nPasta 130 g\nTacchino 150 g\nVerdure 200 g\nOlio EVO 20 g",
 "pre": "08:15:\nPane bianco 60 g\nMarmellata 30 g",
 "durante": "75 g di carboidrati in soluzione durante il nuoto (circa 1h15)",
-"merenda": "16:30 · al lavoro, da portare:\nYogurt greco 170 g\nFrutta 150 g\nNoci 20 g",
+"merenda": "16:30 · al lavoro, da portare:\nYogurt greco 170 g\nNoci 20 g\nPane 80 g (solo se fa palestra)\nBresaola 50 g (solo se fa palestra)",
 "cena": "19:30 · in pausa al lavoro, da portare:\nPatate 400 g\n3 uova intere (sode)\nPane 70 g\nVerdure 200 g\nOlio EVO 15 g",
 "prenanna": "22:30 · a casa:\nLatte 200 ml"
 },
-"note": "Turno Secondo. Nuoto 3500 m alle 9. Da portare al lavoro: merenda e cena."
+"note": "Turno Secondo. Nuoto 3500 m alle 9, poi forse palestra 10:30-11:10. Se salta la palestra: niente pane e bresaola, e la banana torna alla merenda. Da portare al lavoro: merenda e cena."
 },
 "2027-01-03": {
 "turno": "pomeriggio",
